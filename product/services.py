@@ -29,6 +29,10 @@ class ReplyRateLimitExceeded(Exception):
     pass
 
 
+class InvalidOrderTransition(Exception):
+    pass
+
+
 @transaction.atomic
 def record_reply_suggestion(seller):
     user_model = get_user_model()
@@ -170,6 +174,23 @@ def cancel_order(order_id):
     if order.stock_restored_at is not None:
         return order
 
+    return_order_stock(order, Order.CANCELLED)
+    return order
+
+
+@transaction.atomic
+def return_order(order_id):
+    order = Order.objects.select_for_update().get(pk=order_id)
+    if order.status != Order.DELIVERED:
+        raise InvalidOrderTransition("Only delivered orders can be returned.")
+    if order.stock_restored_at is not None:
+        raise InvalidOrderTransition("Stock was already restored for this order.")
+
+    return_order_stock(order, Order.RETURNED)
+    return order
+
+
+def return_order_stock(order, status):
     quantities = {}
     for product_id, quantity in order.items.exclude(product__isnull=True).values_list("product_id", "quantity"):
         quantities[product_id] = quantities.get(product_id, 0) + quantity
@@ -178,7 +199,6 @@ def cancel_order(order_id):
     for product_id, quantity in quantities.items():
         Product.objects.filter(pk=product_id).update(stock=F("stock") + quantity)
 
-    order.status = Order.CANCELLED
+    order.status = status
     order.stock_restored_at = timezone.now()
     order.save(update_fields=["status", "stock_restored_at"])
-    return order

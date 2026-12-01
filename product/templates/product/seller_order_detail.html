@@ -1,0 +1,30 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with id=order.pk %}Order #{{ id }}{% endblocktrans %} — Forma{% endblock %}
+{% block content %}
+<section class="page-section order-detail-page">
+  <a class="back-link" href="{% url 'seller_orders' %}">← {% trans "Manage orders" %}</a>
+  <div class="page-heading"><div><span class="eyebrow">{% blocktrans with date=order.created_at|date:"F j, Y" %}Placed {{ date }}{% endblocktrans %}</span><h1>{% blocktrans with id=order.pk %}Order #{{ id }}{% endblocktrans %}</h1></div><span class="status-pill">{{ order.get_status_display }}</span></div>
+  {% if not can_manage %}<div class="commission-notice"><strong>{% trans "Read-only marketplace order" %}</strong><span>{% trans "This order contains products from other sellers, so you cannot change its status or payment." %}</span></div>{% endif %}
+  <div class="order-detail-grid"><div>
+    <section class="info-panel"><h2>{% trans "Order timeline" %}</h2><ol class="order-timeline">{% for step in timeline %}<li class="{% if step.complete %}timeline-complete{% endif %}"><strong>{{ step.label }}</strong>{% if step.at %}<small>{{ step.at|date:"M j, Y H:i" }}</small>{% endif %}</li>{% endfor %}</ol></section>
+    <section class="info-panel"><h2>{% trans "Items" %}</h2>{% for item in order.items.all %}<div class="summary-row"><span>{{ item.product_name }} × {{ item.quantity }}<small>{% trans "Seller:" %} {{ item.seller.marketplace_profile.store_name|default:item.seller.username }}</small></span><strong>৳{{ item.line_total }}</strong></div>{% endfor %}</section>
+    <section class="info-panel"><h2>{% trans "Delivery details" %}</h2><p>{{ order.recipient_name }} · {{ order.phone }}</p><p>{{ order.delivery_address|linebreaksbr }}</p><p>{{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</p>{% if order.courier_name %}<p><strong>{% trans "Courier:" %}</strong> {{ order.courier_name }}</p>{% endif %}{% if order.tracking_id %}<p><strong>{% trans "Tracking ID:" %}</strong> {{ order.tracking_id }}</p>{% endif %}</section>
+    {% if can_manage %}
+      <section class="info-panel"><h2>{% trans "Seller actions" %}</h2>
+        {% if order.status == "pending" %}<form method="post" action="{% url 'seller_order_action' order.pk %}" class="order-action-form">{% csrf_token %}<input type="hidden" name="action" value="confirm"><button class="button button-dark" type="submit">{% trans "Confirm order" %}</button></form>{% endif %}
+        {% if order.status == "confirmed" %}
+          <form method="post" action="{% url 'seller_order_action' order.pk %}" class="market-form order-action-form">{% csrf_token %}<input type="hidden" name="action" value="ship">{% for field in shipping_form %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>{% endfor %}<button class="button button-dark" type="submit">{% trans "Mark as shipped" %}</button></form>
+          <form method="post" action="{% url 'seller_order_action' order.pk %}" class="order-action-form">{% csrf_token %}<input type="hidden" name="action" value="simulate_courier"><button class="button button-outline" type="submit">{% trans "Simulated courier (demo)" %}</button></form>
+        {% endif %}
+        {% if can_collect_payment %}
+          <form method="post" action="{% url 'seller_order_action' order.pk %}" class="market-form order-action-form">{% csrf_token %}<input type="hidden" name="action" value="collect_payment">{% if order.payment_method == "bkash" or order.payment_method == "rocket" %}<div class="form-row"><label for="payment-reference">{% trans "Wallet transaction ID (if not already entered)" %}</label><input id="payment-reference" name="payment_reference" class="form-input" maxlength="100" value="{{ order.payment_reference }}"></div>{% endif %}<button class="button button-outline" type="submit">{% trans "Mark payment collected" %}</button></form>
+        {% endif %}
+        {% if order.status == "shipped" and order.payment_status == "paid" %}<form method="post" action="{% url 'seller_order_action' order.pk %}" class="order-action-form">{% csrf_token %}<input type="hidden" name="action" value="delivered"><button class="button button-dark" type="submit">{% trans "Mark as delivered" %}</button></form>{% endif %}
+        {% if order.status == "delivered" %}<form method="post" action="{% url 'seller_order_action' order.pk %}" class="order-action-form">{% csrf_token %}<input type="hidden" name="action" value="returned"><button class="button button-outline" type="submit">{% trans "Mark as returned" %}</button></form>{% endif %}
+        {% if order.status == "pending" or order.status == "confirmed" %}<form method="post" action="{% url 'seller_order_action' order.pk %}" class="order-action-form">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button class="button button-outline" type="submit">{% trans "Cancel order" %}</button></form>{% endif %}
+      </section>
+    {% endif %}
+  </div><aside class="cart-summary"><h2>{% trans "Payment summary" %}</h2><div class="summary-row"><span>{% trans "Products" %}</span><strong>৳{{ order.item_subtotal }}</strong></div><div class="summary-row"><span>{% trans "Order total" %}</span><strong>৳{{ order.total }}</strong></div><div class="summary-row"><span>{% trans "Payment status" %}</span><strong>{{ order.get_payment_status_display }}</strong></div></aside></div>
+</section>
+{% endblock %}

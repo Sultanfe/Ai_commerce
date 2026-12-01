@@ -3,7 +3,7 @@
 {% block title %}{% trans "Seller dashboard" %} — Forma{% endblock %}
 {% block content %}
 <section class="dashboard-page page-section">
-  <div class="page-heading"><div><span class="eyebrow">{{ user.marketplace_profile.store_name|default:user.username }}</span><h1>{% trans "Seller dashboard" %}</h1></div><div class="dashboard-actions"><a class="button button-outline" href="{% url 'seller_chat_order' %}">{% trans "Create order from chat" %}</a><a class="button button-outline" href="{% url 'seller_inbound_messages' %}">{% trans "Chat inbox" %}</a><a class="button button-outline" href="{% url 'simulator' %}">{% trans "Simulator" %}</a><a class="button button-dark" href="{% url 'product_create' %}">{% trans "Add a product" %} +</a></div></div>
+  <div class="page-heading"><div><span class="eyebrow">{{ user.marketplace_profile.store_name|default:user.username }}</span><h1>{% trans "Seller dashboard" %}</h1></div><div class="dashboard-actions"><a class="button button-outline" href="{% url 'seller_orders' %}">{% trans "Manage orders" %}</a><a class="button button-outline" href="{% url 'seller_chat_order' %}">{% trans "Create order from chat" %}</a><a class="button button-outline" href="{% url 'seller_inbound_messages' %}">{% trans "Chat inbox" %}</a><a class="button button-outline" href="{% url 'simulator' %}">{% trans "Simulator" %}</a><a class="button button-dark" href="{% url 'product_create' %}">{% trans "Add a product" %} +</a></div></div>
   <div class="dashboard-stats">
     <article><span>{% trans "Today's orders" %}</span><strong>{{ today_orders }}</strong></article>
     <article><span>{% trans "Revenue today" %}</span><strong>৳{{ today_revenue }}</strong></article>
@@ -20,10 +20,10 @@
     {% else %}<div class="empty-panel"><p>{% trans "You have not listed a product yet." %}</p><a href="{% url 'product_create' %}">{% trans "Add your first product" %}</a></div>{% endif %}
   </section>
 
-  <section class="dashboard-section"><div class="section-title-row"><h2>{% trans "Orders containing your products" %}</h2><a href="{% url 'inbox' %}">{% trans "Open messages" %} ↗</a></div>
+  <section class="dashboard-section"><div class="section-title-row"><h2>{% trans "Orders containing your products" %}</h2><a href="{% url 'seller_orders' %}">{% trans "View all orders" %} ↗</a></div>
     {% if orders %}
       <div class="table-wrap"><table class="market-table"><thead><tr><th>{% trans "Order" %}</th><th>{% trans "Buyer" %}</th><th>{% trans "Products" %}</th><th>{% trans "Status" %}</th><th>{% trans "Your payout" %}</th></tr></thead><tbody>
-      {% for order in orders %}<tr><td>#{{ order.pk }}<small>{{ order.created_at|date:"M j, Y" }}</small></td><td>{{ order.recipient_name }}</td><td>{% for item in order.items.all %}{% if item.seller_id == user.id %}{{ item.product_name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</td><td>{{ order.get_status_display }} · {{ order.get_payment_status_display }}</td><td>{% for settlement in order.settlements.all %}{% if settlement.seller_id == user.id %}৳{{ settlement.seller_amount }} · {{ settlement.get_payout_status_display }}{% endif %}{% endfor %}</td></tr>{% endfor %}
+      {% for order in orders %}<tr><td><a href="{% url 'seller_order_detail' order.pk %}">#{{ order.pk }}</a><small>{{ order.created_at|date:"M j, Y" }}</small></td><td>{{ order.recipient_name }}</td><td>{% for item in order.items.all %}{% if item.seller_id == user.id %}{{ item.product_name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</td><td><span class="status-pill">{{ order.get_status_display }}</span> · {{ order.get_payment_status_display }}</td><td>{% for settlement in order.settlements.all %}{% if settlement.seller_id == user.id %}৳{{ settlement.seller_amount }} · {{ settlement.get_payout_status_display }}{% endif %}{% endfor %}</td></tr>{% endfor %}
       </tbody></table></div>
     {% else %}<div class="empty-panel"><p>{% trans "No orders yet. Your products will appear here when buyers place an order." %}</p></div>{% endif %}
   </section>

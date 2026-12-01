@@ -74,6 +74,7 @@ class OrderItemInline(admin.TabularInline):
 class OrderAdmin(admin.ModelAdmin):
     list_display = (
         "id", "buyer", "source", "payment_method", "payment_status", "status",
+        "courier_name", "tracking_id", "shipped_at",
         "item_subtotal", "platform_commission", "delivery_fee", "total", "created_at",
     )
     list_filter = ("status", "payment_status", "payment_method", "created_at")
@@ -82,12 +83,14 @@ class OrderAdmin(admin.ModelAdmin):
         "buyer", "recipient_name", "phone", "delivery_address", "payment_method",
         "payment_reference", "item_subtotal", "platform_commission", "delivery_fee",
         "courier_share", "delivery_platform_fee", "total", "created_at",
+        "courier_name", "tracking_id", "shipped_at",
     )
     fields = (
         "buyer", "recipient_name", "phone", "delivery_address", "payment_method",
         "payment_status", "payment_reference", "status", "item_subtotal",
         "platform_commission", "delivery_fee", "courier_share", "delivery_platform_fee",
         "total", "admin_note", "created_at",
+        "courier_name", "tracking_id", "shipped_at",
     )
     inlines = [OrderItemInline]
 

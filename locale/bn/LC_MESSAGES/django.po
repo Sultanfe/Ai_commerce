@@ -1174,3 +1174,135 @@ msgstr "প্রতি বিক্রেতা প্রতি ঘণ্টা
 #: .\product\views.py:788
 msgid "AI reply suggestion is unavailable. You can write a reply yourself."
 msgstr "AI উত্তরের পরামর্শ দিতে পারছে না। আপনি নিজে উত্তর লিখতে পারেন।"
+
+msgid "Returned"
+msgstr "ফেরত"
+
+msgid "Courier name"
+msgstr "কুরিয়ারের নাম"
+
+msgid "Tracking ID"
+msgstr "ট্র্যাকিং আইডি"
+
+msgid "Manage orders"
+msgstr "অর্ডার পরিচালনা করুন"
+
+msgid "View all orders"
+msgstr "সব অর্ডার দেখুন"
+
+msgid "Read-only marketplace order"
+msgstr "শুধু দেখার জন্য মার্কেটপ্লেস অর্ডার"
+
+msgid "This order contains products from other sellers, so you cannot change its status or payment."
+msgstr "এই অর্ডারে অন্য বিক্রেতার পণ্য রয়েছে, তাই আপনি এর অবস্থা বা পেমেন্ট পরিবর্তন করতে পারবেন না।"
+
+msgid "Order timeline"
+msgstr "অর্ডারের ধাপসমূহ"
+
+msgid "Placed"
+msgstr "অর্ডার করা হয়েছে"
+
+msgid "Courier:"
+msgstr "কুরিয়ার:"
+
+msgid "Tracking ID:"
+msgstr "ট্র্যাকিং আইডি:"
+
+msgid "Seller actions"
+msgstr "বিক্রেতার কাজ"
+
+msgid "Confirm order"
+msgstr "অর্ডার নিশ্চিত করুন"
+
+msgid "Mark as shipped"
+msgstr "পাঠানো হয়েছে হিসেবে চিহ্নিত করুন"
+
+msgid "Simulated courier (demo)"
+msgstr "সিমুলেটেড কুরিয়ার (ডেমো)"
+
+msgid "Wallet transaction ID (if not already entered)"
+msgstr "ওয়ালেট লেনদেন আইডি (আগে না দিয়ে থাকলে)"
+
+msgid "Mark payment collected"
+msgstr "পেমেন্ট আদায় হয়েছে হিসেবে চিহ্নিত করুন"
+
+msgid "Mark as delivered"
+msgstr "ডেলিভারি হয়েছে হিসেবে চিহ্নিত করুন"
+
+msgid "Mark as returned"
+msgstr "ফেরত এসেছে হিসেবে চিহ্নিত করুন"
+
+msgid "Cancel order"
+msgstr "অর্ডার বাতিল করুন"
+
+msgid "Payment summary"
+msgstr "পেমেন্টের সারাংশ"
+
+msgid "Payment status"
+msgstr "পেমেন্টের অবস্থা"
+
+msgid "Search customer name or phone"
+msgstr "ক্রেতার নাম বা ফোন খুঁজুন"
+
+msgid "Filter by status"
+msgstr "অবস্থা অনুযায়ী ফিল্টার"
+
+msgid "All statuses"
+msgstr "সব অবস্থা"
+
+msgid "Apply filters"
+msgstr "ফিল্টার প্রয়োগ করুন"
+
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+msgid "View details"
+msgstr "বিস্তারিত দেখুন"
+
+msgid "No orders match these filters."
+msgstr "এই ফিল্টারের সঙ্গে কোনো অর্ডার মেলেনি।"
+
+msgid "This marketplace order is read-only for your shop."
+msgstr "এই মার্কেটপ্লেস অর্ডারটি আপনার দোকানের জন্য শুধু দেখার উপযোগী।"
+
+msgid "Only pending orders can be confirmed."
+msgstr "শুধু অপেক্ষমাণ অর্ডার নিশ্চিত করা যাবে।"
+
+msgid "Only confirmed orders can be shipped."
+msgstr "শুধু নিশ্চিত করা অর্ডার পাঠানো যাবে।"
+
+msgid "Demo tracking ID %(tracking_id)s was generated."
+msgstr "ডেমো ট্র্যাকিং আইডি %(tracking_id)s তৈরি হয়েছে।"
+
+msgid "Enter a valid courier name and tracking ID."
+msgstr "সঠিক কুরিয়ারের নাম ও ট্র্যাকিং আইডি লিখুন।"
+
+msgid "Payment cannot be collected in this order status."
+msgstr "অর্ডারের এই অবস্থায় পেমেন্ট আদায় করা যাবে না।"
+
+msgid "Payment has already been collected."
+msgstr "পেমেন্ট ইতিমধ্যে আদায় করা হয়েছে।"
+
+msgid "Add the wallet transaction ID before confirming collection."
+msgstr "পেমেন্ট আদায় নিশ্চিত করার আগে ওয়ালেট লেনদেন আইডি দিন।"
+
+msgid "Only shipped orders can be marked delivered."
+msgstr "শুধু পাঠানো অর্ডার ডেলিভারি হয়েছে হিসেবে চিহ্নিত করা যাবে।"
+
+msgid "Collect payment before marking this order delivered."
+msgstr "এই অর্ডার ডেলিভারি হয়েছে হিসেবে চিহ্নিত করার আগে পেমেন্ট আদায় করুন।"
+
+msgid "Only pending or confirmed orders can be cancelled."
+msgstr "শুধু অপেক্ষমাণ বা নিশ্চিত অর্ডার বাতিল করা যাবে।"
+
+msgid "Only delivered orders can be marked returned."
+msgstr "শুধু ডেলিভারি হওয়া অর্ডার ফেরত হিসেবে চিহ্নিত করা যাবে।"
+
+msgid "Only paid orders can be marked returned."
+msgstr "শুধু পরিশোধিত অর্ডার ফেরত হিসেবে চিহ্নিত করা যাবে।"
+
+msgid "Choose a valid order action."
+msgstr "একটি বৈধ অর্ডার কার্যক্রম বেছে নিন।"
+
+msgid "Order updated."
+msgstr "অর্ডার আপডেট করা হয়েছে।"

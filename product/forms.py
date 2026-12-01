@@ -128,6 +128,17 @@ class ProductForm(forms.ModelForm):
             field.widget.attrs["class"] = "form-input"
 
 
+class SellerShippingForm(forms.Form):
+    courier_name = forms.CharField(max_length=100, label=_("Courier name"))
+    tracking_id = forms.CharField(max_length=100, label=_("Tracking ID"))
+
+    def clean_courier_name(self):
+        return self.cleaned_data["courier_name"].strip()
+
+    def clean_tracking_id(self):
+        return self.cleaned_data["tracking_id"].strip()
+
+
 class CheckoutForm(forms.Form):
     recipient_name = forms.CharField(max_length=160, label=_("Recipient name"))
     phone = forms.CharField(max_length=30, label=_("Phone"))

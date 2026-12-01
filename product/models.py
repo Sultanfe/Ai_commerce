@@ -147,12 +147,14 @@ class Order(models.Model):
     SHIPPED = "shipped"
     DELIVERED = "delivered"
     CANCELLED = "cancelled"
+    RETURNED = "returned"
     STATUS_CHOICES = [
         (PENDING, _("Pending review")),
         (CONFIRMED, _("Confirmed")),
         (SHIPPED, _("Shipped")),
         (DELIVERED, _("Delivered")),
         (CANCELLED, _("Cancelled")),
+        (RETURNED, _("Returned")),
     ]
     PAYMENT_PENDING = "pending"
     PAYMENT_REVIEW = "review"
@@ -189,6 +191,9 @@ class Order(models.Model):
     payment_status = models.CharField(max_length=10, choices=PAYMENT_STATUS_CHOICES, default=PAYMENT_PENDING)
     payment_reference = models.CharField(max_length=100, blank=True)
     status = models.CharField(max_length=12, choices=STATUS_CHOICES, default=PENDING)
+    courier_name = models.CharField(max_length=100, blank=True)
+    tracking_id = models.CharField(max_length=100, blank=True)
+    shipped_at = models.DateTimeField(null=True, blank=True)
     item_subtotal = models.DecimalField(max_digits=12, decimal_places=2)
     platform_commission = models.DecimalField(max_digits=12, decimal_places=2)
     delivery_fee = models.DecimalField(max_digits=8, decimal_places=2, default=Decimal("0.00"))

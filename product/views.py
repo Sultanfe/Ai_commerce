@@ -1,6 +1,7 @@
 import hashlib
 import hmac
 import json
+import secrets
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -42,6 +43,7 @@ from .forms import (
     PostOptionsForm,
     ProductForm,
     RegistrationForm,
+    SellerShippingForm,
     SimulatorMessageForm,
 )
 from .models import (
@@ -64,9 +66,12 @@ from .services import (
     COMMISSION_RATE,
     InsufficientStock,
     InvalidOrderItems,
+    InvalidOrderTransition,
     ReplyRateLimitExceeded,
+    cancel_order,
     create_order,
     record_reply_suggestion,
+    return_order,
 )
 
 MAX_CART_QUANTITY = 20
@@ -367,6 +372,163 @@ def seller_dashboard(request):
         "pending_payments": pending_payments or Decimal("0.00"),
         "low_stock_items": products.filter(is_active=True, stock__lte=3).count(),
     })
+
+
+@seller_required
+def seller_orders(request):
+    order_list = Order.objects.filter(items__seller=request.user).distinct().prefetch_related(
+        "items__seller",
+        "settlements",
+    )
+    selected_status = request.GET.get("status", "").strip()
+    if selected_status in dict(Order.STATUS_CHOICES):
+        order_list = order_list.filter(status=selected_status)
+    else:
+        selected_status = ""
+    search_query = request.GET.get("q", "").strip()[:100]
+    if search_query:
+        order_list = order_list.filter(
+            Q(recipient_name__icontains=search_query) | Q(phone__icontains=search_query)
+        )
+    return render(request, "product/seller_orders.html", {
+        "orders": order_list,
+        "status_choices": Order.STATUS_CHOICES,
+        "selected_status": selected_status,
+        "search_query": search_query,
+    })
+
+
+@seller_required
+def seller_order_detail(request, order_id):
+    order = get_object_or_404(
+        Order.objects.filter(items__seller=request.user).distinct().prefetch_related(
+            "items__seller",
+            "settlements__seller",
+        ),
+        pk=order_id,
+    )
+    items = list(order.items.all())
+    can_manage = bool(items) and all(item.seller_id == request.user.pk for item in items)
+    timeline = [
+        {"label": _("Placed"), "at": order.created_at, "complete": True},
+        {
+            "label": _("Confirmed"),
+            "at": None,
+            "complete": order.status in (
+                Order.CONFIRMED, Order.SHIPPED, Order.DELIVERED, Order.RETURNED,
+            ),
+        },
+        {"label": _("Shipped"), "at": order.shipped_at, "complete": bool(order.shipped_at)},
+        {
+            "label": _("Delivered"),
+            "at": None,
+            "complete": order.status in (Order.DELIVERED, Order.RETURNED),
+        },
+    ]
+    if order.status == Order.RETURNED:
+        timeline.append({"label": _("Returned"), "at": None, "complete": True})
+    return render(request, "product/seller_order_detail.html", {
+        "order": order,
+        "can_manage": can_manage,
+        "can_collect_payment": (
+            order.status in (Order.PENDING, Order.CONFIRMED, Order.SHIPPED)
+            and order.payment_status != Order.PAYMENT_PAID
+        ),
+        "timeline": timeline,
+        "shipping_form": SellerShippingForm(),
+    })
+
+
+@seller_required
+@transaction.atomic
+def seller_order_action(request, order_id):
+    if request.method != "POST":
+        return HttpResponseNotAllowed(["POST"])
+    order = get_object_or_404(
+        Order.objects.select_for_update().filter(items__seller=request.user).distinct(),
+        pk=order_id,
+    )
+    items = list(order.items.all())
+    if not items or any(item.seller_id != request.user.pk for item in items):
+        return HttpResponseForbidden(_("This marketplace order is read-only for your shop."))
+
+    action = request.POST.get("action", "")
+    error = ""
+    if action == "confirm":
+        if order.status == Order.PENDING:
+            order.status = Order.CONFIRMED
+            order.save(update_fields=["status"])
+        else:
+            error = _("Only pending orders can be confirmed.")
+    elif action in ("ship", "simulate_courier"):
+        if order.status != Order.CONFIRMED:
+            error = _("Only confirmed orders can be shipped.")
+        elif action == "simulate_courier":
+            order.courier_name = _("Simulated courier (demo)")
+            order.tracking_id = f"SIM-{secrets.token_hex(4).upper()}"
+            order.shipped_at = timezone.now()
+            order.status = Order.SHIPPED
+            order.save(update_fields=["courier_name", "tracking_id", "shipped_at", "status"])
+            django_messages.success(request, _("Demo tracking ID %(tracking_id)s was generated.") % {
+                "tracking_id": order.tracking_id,
+            })
+            return redirect("seller_order_detail", order_id=order.pk)
+        else:
+            shipping_form = SellerShippingForm(request.POST)
+            if shipping_form.is_valid():
+                order.courier_name = shipping_form.cleaned_data["courier_name"]
+                order.tracking_id = shipping_form.cleaned_data["tracking_id"]
+                order.shipped_at = timezone.now()
+                order.status = Order.SHIPPED
+                order.save(update_fields=["courier_name", "tracking_id", "shipped_at", "status"])
+            else:
+                error = _("Enter a valid courier name and tracking ID.")
+    elif action == "collect_payment":
+        if order.status not in (Order.PENDING, Order.CONFIRMED, Order.SHIPPED):
+            error = _("Payment cannot be collected in this order status.")
+        elif order.payment_status == Order.PAYMENT_PAID:
+            error = _("Payment has already been collected.")
+        else:
+            payment_reference = request.POST.get("payment_reference", "").strip()[:100]
+            if order.payment_method in (Order.BKASH, Order.ROCKET):
+                payment_reference = payment_reference or order.payment_reference
+                if not payment_reference:
+                    error = _("Add the wallet transaction ID before confirming collection.")
+            if not error:
+                order.payment_status = Order.PAYMENT_PAID
+                order.payment_reference = payment_reference
+                order.save(update_fields=["payment_status", "payment_reference"])
+    elif action == "delivered":
+        if order.status != Order.SHIPPED:
+            error = _("Only shipped orders can be marked delivered.")
+        elif order.payment_status != Order.PAYMENT_PAID:
+            error = _("Collect payment before marking this order delivered.")
+        else:
+            order.status = Order.DELIVERED
+            order.save(update_fields=["status"])
+    elif action == "cancel":
+        if order.status not in (Order.PENDING, Order.CONFIRMED):
+            error = _("Only pending or confirmed orders can be cancelled.")
+        else:
+            cancel_order(order.pk)
+    elif action == "returned":
+        if order.status != Order.DELIVERED:
+            error = _("Only delivered orders can be marked returned.")
+        elif order.payment_status != Order.PAYMENT_PAID:
+            error = _("Only paid orders can be marked returned.")
+        else:
+            try:
+                return_order(order.pk)
+            except InvalidOrderTransition as exc:
+                error = str(exc)
+    else:
+        error = _("Choose a valid order action.")
+
+    if error:
+        django_messages.error(request, error)
+    else:
+        django_messages.success(request, _("Order updated."))
+    return redirect("seller_order_detail", order_id=order.pk)
 
 
 @seller_required

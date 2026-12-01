@@ -12,7 +12,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from .ai.client import AIInvalidOutput, AIUnavailable, generate_json, generate_text
 from .ai.order_extraction import extract_order
@@ -101,6 +101,143 @@ class MarketplaceFlowTests(TestCase):
 
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 8)
+
+    def test_seller_can_filter_orders_and_manage_chat_created_order(self):
+        order = create_order(
+            seller=self.seller,
+            items=[{"product_id": self.product.pk, "quantity": 1}],
+            recipient_name="Rina Akter",
+            phone="01712345678",
+            delivery_address="Mirpur, Dhaka",
+        )
+        self.assertIsNone(order.buyer_id)
+        self.client.force_login(self.seller)
+
+        response = self.client.get("/seller/orders/?status=pending&q=Rina")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, f"#{order.pk}")
+        self.assertContains(response, "Rina Akter")
+
+    def test_seller_order_actions_enforce_transitions_and_restore_return_once(self):
+        order = create_order(
+            seller=self.seller,
+            items=[{"product_id": self.product.pk, "quantity": 2}],
+            recipient_name="Rina",
+            phone="01712345678",
+            delivery_address="Mirpur",
+        )
+        self.client.force_login(self.seller)
+
+        self.assertEqual(
+            self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "delivered"}).status_code,
+            302,
+        )
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.PENDING)
+
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "confirm"})
+        response = self.client.post(
+            f"/seller/orders/{order.pk}/action/",
+            {"action": "simulate_courier"},
+        )
+        self.assertEqual(response.status_code, 302)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.SHIPPED)
+        self.assertRegex(order.tracking_id, r"^SIM-[A-F0-9]{8}$")
+        self.assertTrue(order.shipped_at)
+        self.assertEqual(order.courier_name, "Simulated courier (demo)")
+
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "delivered"})
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.SHIPPED)
+
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "collect_payment"})
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "delivered"})
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "returned"})
+        self.product.refresh_from_db()
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.RETURNED)
+        self.assertIsNotNone(order.stock_restored_at)
+        self.assertEqual(self.product.stock, 10)
+
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "returned"})
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 10)
+
+    def test_mixed_seller_order_is_read_only_for_each_seller(self):
+        other_seller = User.objects.create_user(username="other-seller", password="safe-test-password")
+        AccountProfile.objects.create(
+            user=other_seller,
+            role=AccountProfile.SELLER,
+            phone="01900000000",
+            store_name="Other Goods",
+        )
+        other_product = Product.objects.create(
+            seller=other_seller,
+            name="Other product",
+            description="Another seller's item.",
+            category="Other",
+            price=Decimal("100.00"),
+            stock=2,
+            image=SimpleUploadedFile("other.jpg", b"test-image", content_type="image/jpeg"),
+        )
+        order = create_order(
+            buyer=self.buyer,
+            items=[
+                {"product_id": self.product.pk, "quantity": 1},
+                {"product_id": other_product.pk, "quantity": 1},
+            ],
+            recipient_name="Buyer",
+            phone="01712345678",
+            delivery_address="Dhaka",
+        )
+        self.client.force_login(self.seller)
+
+        detail = self.client.get(f"/seller/orders/{order.pk}/")
+        action = self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "confirm"})
+
+        self.assertContains(detail, "Read-only marketplace order")
+        self.assertEqual(action.status_code, 403)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.PENDING)
+
+    def test_seller_cancel_action_restores_stock_once(self):
+        order = create_order(
+            seller=self.seller,
+            items=[{"product_id": self.product.pk, "quantity": 1}],
+            recipient_name="Rina",
+            phone="01712345678",
+            delivery_address="Mirpur",
+        )
+        self.client.force_login(self.seller)
+
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "cancel"})
+        self.client.post(f"/seller/orders/{order.pk}/action/", {"action": "cancel"})
+
+        order.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(order.status, Order.CANCELLED)
+        self.assertIsNotNone(order.stock_restored_at)
+        self.assertEqual(self.product.stock, 10)
+
+    def test_seller_order_actions_require_post_and_csrf(self):
+        order = create_order(
+            seller=self.seller,
+            items=[{"product_id": self.product.pk, "quantity": 1}],
+            recipient_name="Rina",
+            phone="01712345678",
+            delivery_address="Mirpur",
+        )
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.seller)
+        csrf_client.get(f"/seller/orders/{order.pk}/")
+
+        get_response = csrf_client.get(f"/seller/orders/{order.pk}/action/")
+        post_response = csrf_client.post(f"/seller/orders/{order.pk}/action/", {"action": "confirm"})
+
+        self.assertEqual(get_response.status_code, 405)
+        self.assertEqual(post_response.status_code, 403)
 
     def test_checkout_rejects_cart_quantity_above_stock(self):
         self.product.stock = 1

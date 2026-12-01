@@ -199,6 +199,17 @@
 .order-timeline li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-left: 3px solid #deded6; background: #f7f6f2; color: #777a72; font-size: 10px; }
 .order-timeline li.timeline-complete { border-left-color: #59614d; color: #41483b; }
 .order-timeline small { color: #85877d; }
+.live-comments-form { max-width: 760px; }
+.live-comments-form textarea { min-height: 220px; }
+.live-review-form { display: grid; gap: 20px; }
+.live-order-list { display: grid; gap: 16px; }
+.live-order-card { display: grid; gap: 14px; padding: 20px; border: 1px solid #e8e7e0; background: #fff; }
+.live-order-card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.live-order-card-heading h2 { margin: 0; font: 500 18px var(--serif); }
+.live-order-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.live-order-fields .form-row:first-of-type { grid-column: 1 / -1; }
+.delete-live-order { display: flex; align-items: center; gap: 8px; color: #777a72; font-size: 10px; }
+.unmatched-live-code { color: #9a4438; }
 
 @media (max-width: 900px) {
   .market-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -248,6 +259,8 @@
   .order-card-footer { flex-wrap: wrap; justify-content: flex-start; }
   .conversation-card { grid-template-columns: 1fr; gap: 8px; }
   .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .live-order-fields { grid-template-columns: 1fr; }
+  .live-order-fields .form-row:first-of-type { grid-column: auto; }
   .review-item { grid-template-columns: 1fr 90px; }
   .review-item .delete-item { grid-column: 1 / -1; padding-bottom: 0; }
 }

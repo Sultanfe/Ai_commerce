@@ -1,0 +1,16 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Live selling hub" %} — Forma{% endblock %}
+{% block content %}
+<section class="page-section">
+  <a class="back-link" href="{% url 'seller_dashboard' %}">← {% trans "Seller dashboard" %}</a>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Seller tools" %}</span><h1>{% trans "Live selling hub" %}</h1></div></div>
+  <div class="commission-notice"><strong>{% trans "Deterministic comment parser" %}</strong><span>{% trans "Add a short live code to each product, then paste one comment per line. This tool does not use AI and does not create orders until you review and confirm." %}</span></div>
+  <form method="post" class="market-form live-comments-form">
+    {% csrf_token %}
+    <div class="form-row"><label for="{{ form.comments.id_for_label }}">{{ form.comments.label }}</label>{{ form.comments }}{% if form.comments.help_text %}<div class="form-help">{{ form.comments.help_text }}</div>{% endif %}{% for error in form.comments.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+    {% for error in form.non_field_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    <button class="button button-dark" type="submit" name="action" value="review">{% trans "Parse and review orders" %}</button>
+  </form>
+</section>
+{% endblock %}

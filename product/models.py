@@ -45,6 +45,7 @@ class Product(models.Model):
     category = models.CharField(max_length=30, choices=CATEGORY_CHOICES, default="Other")
     price = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))])
     stock = models.PositiveIntegerField(default=0)
+    live_code = models.CharField(max_length=24, blank=True)
     image = models.FileField(
         upload_to="products/images/",
         validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"])],
@@ -60,6 +61,13 @@ class Product(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["seller", "live_code"],
+                condition=~models.Q(live_code=""),
+                name="unique_seller_nonblank_live_code",
+            ),
+        ]
 
     def clean(self):
         super().clean()

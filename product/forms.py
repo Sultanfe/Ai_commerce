@@ -103,9 +103,19 @@ class MarketplaceAuthenticationForm(AuthenticationForm):
 
 
 class ProductForm(forms.ModelForm):
+    def __init__(self, *args, seller=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.seller = seller
+        if self.seller is None and self.instance.seller_id:
+            self.seller = self.instance.seller
+        self.fields["stock"].required = False
+        self.fields["live_code"].help_text = _("Optional short code used to identify this product during a live stream.")
+        for field in self.fields.values():
+            field.widget.attrs["class"] = "form-input"
+
     class Meta:
         model = Product
-        fields = ["name", "category", "description", "price", "stock", "image", "video"]
+        fields = ["name", "category", "description", "price", "stock", "live_code", "image", "video"]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 5}),
             "price": forms.NumberInput(attrs={"min": "0.01", "step": "0.01"}),
@@ -117,15 +127,20 @@ class ProductForm(forms.ModelForm):
             "description": _("Description"),
             "price": _("Price"),
             "stock": _("Stock"),
+            "live_code": _("Live code"),
             "image": _("Product image"),
             "video": _("Product video"),
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.fields["stock"].required = False
-        for field in self.fields.values():
-            field.widget.attrs["class"] = "form-input"
+    def clean_live_code(self):
+        code = self.cleaned_data.get("live_code", "").strip().upper()
+        if code and self.seller:
+            products = Product.objects.filter(seller=self.seller, live_code__iexact=code)
+            if self.instance.pk:
+                products = products.exclude(pk=self.instance.pk)
+            if products.exists():
+                raise ValidationError(_("This live code is already used by another product in your shop."))
+        return code
 
 
 class SellerShippingForm(forms.Form):
@@ -137,6 +152,96 @@ class SellerShippingForm(forms.Form):
 
     def clean_tracking_id(self):
         return self.cleaned_data["tracking_id"].strip()
+
+
+class LiveCommentsForm(forms.Form):
+    comments = forms.CharField(
+        max_length=10000,
+        label=_("Live comment lines"),
+        widget=forms.Textarea(attrs={"rows": 10, "placeholder": _("One order per line, e.g. 101 x2 Rina 01712345678 Mirpur")}),
+    )
+
+    def clean_comments(self):
+        comments = self.cleaned_data["comments"].strip()
+        line_count = sum(bool(line.strip()) for line in comments.splitlines())
+        if not line_count:
+            raise ValidationError(_("Enter at least one live comment line."))
+        if line_count > 50:
+            raise ValidationError(_("Review no more than 50 order lines at a time."))
+        return comments
+
+
+class LiveOrderLineForm(forms.Form):
+    live_code = forms.CharField(required=False, disabled=True, label=_("Live code"))
+    product = forms.ModelChoiceField(
+        queryset=Product.objects.none(),
+        required=True,
+        label=_("Product"),
+        empty_label=_("Choose a product"),
+    )
+    quantity = forms.IntegerField(min_value=1, max_value=20, initial=1, label=_("Quantity"))
+    recipient_name = forms.CharField(max_length=160, label=_("Customer name"))
+    phone = forms.CharField(max_length=30, label=_("Phone"))
+    delivery_address = forms.CharField(
+        max_length=5000,
+        label=_("Delivery address"),
+        widget=forms.Textarea(attrs={"rows": 2}),
+    )
+
+    def __init__(self, *args, seller, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["product"].queryset = Product.objects.filter(seller=seller, is_active=True)
+        self.fields["live_code"].widget.attrs["readonly"] = "readonly"
+
+    def clean_recipient_name(self):
+        return self.cleaned_data["recipient_name"].strip()
+
+    def clean_phone(self):
+        phone = normalize_bd_phone(self.cleaned_data["phone"])
+        if not phone:
+            raise ValidationError(_("Enter a valid Bangladesh mobile number."))
+        return phone
+
+    def clean_delivery_address(self):
+        return self.cleaned_data["delivery_address"].strip()
+
+
+class BaseLiveOrderLineFormSet(BaseFormSet):
+    def clean(self):
+        super().clean()
+        if any(self.errors):
+            return
+        quantities = {}
+        products = {}
+        for form in self.forms:
+            if form.cleaned_data.get("DELETE"):
+                continue
+            product = form.cleaned_data["product"]
+            quantities[product.pk] = quantities.get(product.pk, 0) + form.cleaned_data["quantity"]
+            products[product.pk] = product
+        if not quantities:
+            raise ValidationError(_("Keep at least one valid order line."))
+        for product_id, quantity in quantities.items():
+            product = products[product_id]
+            if quantity > 20:
+                raise ValidationError(_("Combined quantity for %(name)s cannot exceed 20.") % {
+                    "name": product.name,
+                })
+            if quantity > product.stock:
+                raise ValidationError(_("Only %(stock)s unit(s) of %(name)s are currently in stock.") % {
+                    "stock": product.stock,
+                    "name": product.name,
+                })
+
+
+LiveOrderLineFormSet = formset_factory(
+    LiveOrderLineForm,
+    formset=BaseLiveOrderLineFormSet,
+    extra=0,
+    can_delete=True,
+    max_num=50,
+    validate_max=True,
+)
 
 
 class CheckoutForm(forms.Form):

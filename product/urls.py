@@ -19,6 +19,7 @@ urlpatterns = [
     path("seller/orders/", views.seller_orders, name="seller_orders"),
     path("seller/orders/<int:order_id>/", views.seller_order_detail, name="seller_order_detail"),
     path("seller/orders/<int:order_id>/action/", views.seller_order_action, name="seller_order_action"),
+    path("seller/live/", views.seller_live, name="seller_live"),
     path("seller/chat-order/", views.seller_chat_order, name="seller_chat_order"),
     path("seller/inbox/", views.seller_inbound_messages, name="seller_inbound_messages"),
     path("seller/simulator/", views.simulator, name="simulator"),

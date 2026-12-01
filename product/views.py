@@ -38,6 +38,8 @@ from .forms import (
     ComplaintForm,
     GeneratedPostSaveForm,
     InboundReplyForm,
+    LiveCommentsForm,
+    LiveOrderLineFormSet,
     MarketplaceAuthenticationForm,
     MessageForm,
     PostOptionsForm,
@@ -73,6 +75,7 @@ from .services import (
     record_reply_suggestion,
     return_order,
 )
+from .live_orders import parse_live_comment_lines
 
 MAX_CART_QUANTITY = 20
 
@@ -532,6 +535,62 @@ def seller_order_action(request, order_id):
 
 
 @seller_required
+def seller_live(request):
+    comments_form = LiveCommentsForm(request.POST or None)
+    if request.method != "POST":
+        return render(request, "product/live_input.html", {"form": comments_form})
+
+    action = request.POST.get("action", "")
+    if action not in ("review", "confirm"):
+        comments_form.is_valid()
+        comments_form.add_error(None, _("Choose review or confirm for the live comments."))
+        return render(request, "product/live_input.html", {"form": comments_form})
+    if not comments_form.is_valid():
+        return render(request, "product/live_input.html", {"form": comments_form})
+
+    comments = comments_form.cleaned_data["comments"]
+    drafts = parse_live_comment_lines(comments, request.user)
+    formset = LiveOrderLineFormSet(
+        request.POST if action == "confirm" else None,
+        initial=drafts,
+        form_kwargs={"seller": request.user},
+    )
+    if action == "review":
+        return render(request, "product/live_review.html", {
+            "formset": formset,
+            "comments": comments,
+        })
+
+    if formset.is_valid():
+        try:
+            with transaction.atomic():
+                for form in formset.forms:
+                    if form.cleaned_data.get("DELETE"):
+                        continue
+                    product = form.cleaned_data["product"]
+                    create_order(
+                        seller=request.user,
+                        items=[{"product_id": product.pk, "quantity": form.cleaned_data["quantity"]}],
+                        recipient_name=form.cleaned_data["recipient_name"],
+                        phone=form.cleaned_data["phone"],
+                        delivery_address=form.cleaned_data["delivery_address"],
+                        source=Order.SOURCE_MANUAL,
+                    )
+        except InsufficientStock:
+            formset.add_error(None, _("Stock changed while confirming. Review quantities and try again."))
+        except InvalidOrderItems:
+            formset.add_error(None, _("A product is no longer available. Review the order lines and try again."))
+        else:
+            django_messages.success(request, _("Confirmed live orders were created."))
+            return redirect("seller_orders")
+
+    return render(request, "product/live_review.html", {
+        "formset": formset,
+        "comments": comments,
+    })
+
+
+@seller_required
 def seller_chat_order(request):
     if request.method == "POST" and request.POST.get("action") == "confirm":
         review_form = ChatOrderReviewForm(request.POST)
@@ -790,7 +849,7 @@ def whatsapp_webhook(request):
 
 @seller_required
 def product_create(request):
-    form = ProductForm(request.POST or None, request.FILES or None)
+    form = ProductForm(request.POST or None, request.FILES or None, seller=request.user)
     if request.method == "POST" and form.is_valid():
         product = form.save(commit=False)
         product.seller = request.user
@@ -803,7 +862,7 @@ def product_create(request):
 @seller_required
 def product_edit(request, product_id):
     product = get_object_or_404(Product, pk=product_id, seller=request.user)
-    form = ProductForm(request.POST or None, request.FILES or None, instance=product)
+    form = ProductForm(request.POST or None, request.FILES or None, instance=product, seller=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
         django_messages.success(request, _("Your product was updated."))
@@ -861,7 +920,7 @@ def product_generate_post(request, product_id):
         return HttpResponseForbidden()
 
     return render(request, "product/product_form.html", {
-        "form": ProductForm(instance=product),
+        "form": ProductForm(instance=product, seller=request.user),
         "heading": "Edit product",
         "product": product,
         "post_options": post_options,

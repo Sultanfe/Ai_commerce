@@ -1306,3 +1306,85 @@ msgstr "একটি বৈধ অর্ডার কার্যক্রম �
 
 msgid "Order updated."
 msgstr "অর্ডার আপডেট করা হয়েছে।"
+
+msgid "Live code"
+msgstr "লাইভ কোড"
+
+msgid "Optional short code used to identify this product during a live stream."
+msgstr "লাইভ চলাকালে এই পণ্য শনাক্ত করার জন্য ঐচ্ছিক সংক্ষিপ্ত কোড।"
+
+msgid "This live code is already used by another product in your shop."
+msgstr "এই লাইভ কোডটি আপনার দোকানের অন্য একটি পণ্যে ব্যবহৃত হচ্ছে।"
+
+msgid "Live comment lines"
+msgstr "লাইভের মন্তব্যের লাইন"
+
+msgid "One order per line, e.g. 101 x2 Rina 01712345678 Mirpur"
+msgstr "প্রতি লাইনে একটি অর্ডার লিখুন, যেমন 101 x2 Rina 01712345678 Mirpur"
+
+msgid "Enter at least one live comment line."
+msgstr "লাইভের অন্তত একটি মন্তব্যের লাইন লিখুন।"
+
+msgid "Review no more than 50 order lines at a time."
+msgstr "একবারে সর্বোচ্চ ৫০টি অর্ডার লাইন পর্যালোচনা করুন।"
+
+msgid "Combined quantity for %(name)s cannot exceed 20."
+msgstr "%(name)s-এর সম্মিলিত পরিমাণ ২০টির বেশি হতে পারবে না।"
+
+msgid "Only %(stock)s unit(s) of %(name)s are currently in stock."
+msgstr "%(name)s-এর মাত্র %(stock)sটি এখন মজুত আছে।"
+
+msgid "Keep at least one valid order line."
+msgstr "অন্তত একটি সঠিক অর্ডার লাইন রাখুন।"
+
+msgid "Choose review or confirm for the live comments."
+msgstr "লাইভ মন্তব্য পর্যালোচনা বা নিশ্চিত করার বিকল্প বেছে নিন।"
+
+msgid "Stock changed while confirming. Review quantities and try again."
+msgstr "নিশ্চিত করার সময় মজুত বদলেছে। পরিমাণ যাচাই করে আবার চেষ্টা করুন।"
+
+msgid "A product is no longer available. Review the order lines and try again."
+msgstr "একটি পণ্য আর পাওয়া যাচ্ছে না। অর্ডার লাইন যাচাই করে আবার চেষ্টা করুন।"
+
+msgid "Confirmed live orders were created."
+msgstr "নিশ্চিত করা লাইভ অর্ডারগুলো তৈরি হয়েছে।"
+
+msgid "Live selling hub"
+msgstr "লাইভ বিক্রির হাব"
+
+msgid "Deterministic comment parser"
+msgstr "নির্ধারিত নিয়মে মন্তব্য পার্সার"
+
+msgid "Add a short live code to each product, then paste one comment per line. This tool does not use AI and does not create orders until you review and confirm."
+msgstr "প্রতিটি পণ্যে একটি সংক্ষিপ্ত লাইভ কোড যোগ করে প্রতি লাইনে একটি মন্তব্য পেস্ট করুন। এই টুল AI ব্যবহার করে না এবং আপনার পর্যালোচনা ও নিশ্চিতকরণের আগে অর্ডার তৈরি করে না।"
+
+msgid "Parse and review orders"
+msgstr "অর্ডার পার্স করে পর্যালোচনা করুন"
+
+msgid "Review live orders"
+msgstr "লাইভ অর্ডার পর্যালোচনা করুন"
+
+msgid "Edit live comments"
+msgstr "লাইভ মন্তব্য সম্পাদনা করুন"
+
+msgid "Seller review required"
+msgstr "বিক্রেতার পর্যালোচনা আবশ্যক"
+
+msgid "Verify each product, quantity, phone, name, and address. Prices and stock are loaded from your catalog. No order is saved until you click the confirmation button."
+msgstr "প্রতিটি পণ্য, পরিমাণ, ফোন, নাম ও ঠিকানা যাচাই করুন। দাম ও মজুত আপনার ক্যাটালগ থেকে নেওয়া হয়। নিশ্চিতকরণ বোতামে ক্লিক না করা পর্যন্ত কোনো অর্ডার সংরক্ষণ হবে না।"
+
+#, python-format
+msgid "Comment line %(number)s"
+msgstr "মন্তব্যের লাইন %(number)s"
+
+msgid "Code"
+msgstr "কোড"
+
+msgid "Unknown live code. Choose the correct product before confirming."
+msgstr "অজানা লাইভ কোড। নিশ্চিত করার আগে সঠিক পণ্য বেছে নিন।"
+
+msgid "Remove this line from the batch"
+msgstr "এই ব্যাচ থেকে লাইনটি সরান"
+
+msgid "Confirm and create these orders"
+msgstr "নিশ্চিত করে অর্ডারগুলো তৈরি করুন"

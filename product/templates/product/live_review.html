@@ -1,0 +1,32 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Review live orders" %} — Forma{% endblock %}
+{% block content %}
+<section class="page-section">
+  <a class="back-link" href="{% url 'seller_live' %}">← {% trans "Edit live comments" %}</a>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Seller review required" %}</span><h1>{% trans "Review live orders" %}</h1></div></div>
+  <p class="muted-copy">{% trans "Verify each product, quantity, phone, name, and address. Prices and stock are loaded from your catalog. No order is saved until you click the confirmation button." %}</p>
+  <form method="post" class="live-review-form">
+    {% csrf_token %}<input type="hidden" name="action" value="confirm"><input type="hidden" name="comments" value="{{ comments }}">
+    {{ formset.management_form }}
+    {% for error in formset.non_form_errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    <div class="live-order-list">
+      {% for form in formset %}
+        <article class="live-order-card">
+          <div class="live-order-card-heading"><h2>{% blocktrans with number=forloop.counter %}Comment line {{ number }}{% endblocktrans %}</h2><span class="status-pill">{% trans "Code" %}: {{ form.live_code.value|default:"—" }}</span></div>
+          {% if form.live_code.value and not form.product.value %}<p class="field-error">{% trans "Unknown live code. Choose the correct product before confirming." %}</p>{% endif %}
+          <div class="live-order-fields">
+            {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+            {% for field in form.visible_fields %}
+              {% if field.name != "DELETE" %}<div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endif %}
+            {% endfor %}
+          </div>
+          {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+          <label class="delete-live-order">{{ form.DELETE }} {% trans "Remove this line from the batch" %}</label>
+        </article>
+      {% endfor %}
+    </div>
+    <button class="button button-dark" type="submit">{% trans "Confirm and create these orders" %}</button>
+  </form>
+</section>
+{% endblock %}

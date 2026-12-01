@@ -32,6 +32,8 @@ from .models import (
 )
 from .services import InsufficientStock, InvalidOrderItems, cancel_order, create_order
 from .ai.replies import generate_reply_suggestion
+from .forms import ProductForm
+from .live_orders import parse_live_comment_lines
 
 
 class MarketplaceFlowTests(TestCase):
@@ -840,6 +842,150 @@ class AIClientTests(TestCase):
         ):
             with self.assertRaises(AIInvalidOutput):
                 generate_json("system", "input")
+
+
+class LiveSellingTests(TestCase):
+    def setUp(self):
+        self.seller = User.objects.create_user(username="live-seller", password="safe-test-password")
+        AccountProfile.objects.create(
+            user=self.seller,
+            role=AccountProfile.SELLER,
+            phone="01800000000",
+            store_name="Live Shop",
+        )
+        self.product = Product.objects.create(
+            seller=self.seller,
+            name="Jute Bag",
+            description="A handmade jute bag.",
+            category="Accessories",
+            price=Decimal("650.00"),
+            stock=10,
+            live_code="101",
+            image=SimpleUploadedFile("live-bag.jpg", b"test-image", content_type="image/jpeg"),
+        )
+        self.client.force_login(self.seller)
+
+    def test_parser_reads_code_quantity_and_bangla_phone_digits(self):
+        drafts = parse_live_comment_lines(
+            "101 x২ Rina ০১৭১২৩৪৫৬৭৮ Mirpur",
+            self.seller,
+        )
+
+        self.assertEqual(len(drafts), 1)
+        self.assertEqual(drafts[0]["product"], self.product)
+        self.assertEqual(drafts[0]["quantity"], 2)
+        self.assertEqual(drafts[0]["recipient_name"], "Rina")
+        self.assertEqual(drafts[0]["phone"], "01712345678")
+        self.assertEqual(drafts[0]["delivery_address"], "Mirpur")
+
+    def test_review_flags_unknown_code_and_only_confirmation_creates_orders(self):
+        comments = "101 x2 Rina ০১৭১২৩৪৫৬৭৮ Mirpur\n999 Apu 01712345679 Dhanmondi"
+        review = self.client.post("/seller/live/", {"action": "review", "comments": comments})
+
+        self.assertEqual(review.status_code, 200)
+        self.assertContains(review, "Unknown live code")
+        self.assertEqual(Order.objects.count(), 0)
+
+        confirm = self.client.post("/seller/live/", {
+            "action": "confirm",
+            "comments": comments,
+            "form-TOTAL_FORMS": "2",
+            "form-INITIAL_FORMS": "2",
+            "form-MIN_NUM_FORMS": "0",
+            "form-MAX_NUM_FORMS": "50",
+            "form-0-live_code": "101",
+            "form-0-product": str(self.product.pk),
+            "form-0-quantity": "2",
+            "form-0-recipient_name": "Rina",
+            "form-0-phone": "০১৭১২৩৪৫৬৭৮",
+            "form-0-delivery_address": "Mirpur",
+            "form-0-DELETE": "",
+            "form-1-live_code": "999",
+            "form-1-product": str(self.product.pk),
+            "form-1-quantity": "1",
+            "form-1-recipient_name": "Apu",
+            "form-1-phone": "01712345679",
+            "form-1-delivery_address": "Dhanmondi",
+            "form-1-DELETE": "",
+        })
+
+        self.assertEqual(confirm.status_code, 302)
+        self.assertEqual(Order.objects.count(), 2)
+        self.assertEqual(Order.objects.filter(buyer__isnull=True).count(), 2)
+        self.assertEqual(OrderItem.objects.filter(product=self.product).count(), 2)
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 7)
+
+    def test_live_batch_rejects_combined_quantity_over_stock(self):
+        self.product.stock = 3
+        self.product.save(update_fields=["stock"])
+        comments = "101 x2 Rina 01712345678 Mirpur\n101 x2 Apu 01712345679 Dhanmondi"
+        response = self.client.post("/seller/live/", {
+            "action": "confirm",
+            "comments": comments,
+            "form-TOTAL_FORMS": "2",
+            "form-INITIAL_FORMS": "2",
+            "form-MIN_NUM_FORMS": "0",
+            "form-MAX_NUM_FORMS": "50",
+            "form-0-live_code": "101",
+            "form-0-product": str(self.product.pk),
+            "form-0-quantity": "2",
+            "form-0-recipient_name": "Rina",
+            "form-0-phone": "01712345678",
+            "form-0-delivery_address": "Mirpur",
+            "form-1-live_code": "101",
+            "form-1-product": str(self.product.pk),
+            "form-1-quantity": "2",
+            "form-1-recipient_name": "Apu",
+            "form-1-phone": "01712345679",
+            "form-1-delivery_address": "Dhanmondi",
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "currently in stock")
+        self.assertEqual(Order.objects.count(), 0)
+
+    def test_product_live_code_is_unique_per_seller_and_editable(self):
+        second_seller = User.objects.create_user(username="live-seller-two", password="safe-test-password")
+        AccountProfile.objects.create(
+            user=second_seller,
+            role=AccountProfile.SELLER,
+            phone="01900000000",
+            store_name="Second Shop",
+        )
+        other_product = Product.objects.create(
+            seller=second_seller,
+            name="Another bag",
+            description="A second seller's bag.",
+            category="Accessories",
+            price=Decimal("500.00"),
+            stock=2,
+            live_code="101",
+            image=SimpleUploadedFile("other-live.jpg", b"test-image", content_type="image/jpeg"),
+        )
+        self.assertEqual(other_product.live_code, "101")
+        same_seller_product = Product.objects.create(
+            seller=self.seller,
+            name="Second jute bag",
+            description="A second product for this seller.",
+            category="Accessories",
+            price=Decimal("700.00"),
+            stock=5,
+            live_code="202",
+            image=SimpleUploadedFile("same-seller.jpg", b"test-image", content_type="image/jpeg"),
+        )
+
+        duplicate = ProductForm(data={
+            "name": same_seller_product.name,
+            "category": same_seller_product.category,
+            "description": same_seller_product.description,
+            "price": str(same_seller_product.price),
+            "stock": same_seller_product.stock,
+            "live_code": "101",
+        }, instance=same_seller_product, seller=self.seller)
+
+        self.assertFalse(duplicate.is_valid())
+        self.assertIn("already used", str(duplicate.errors))
 
 
 @override_settings(AI_PROVIDER="mock")

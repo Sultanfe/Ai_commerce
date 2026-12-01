@@ -56,9 +56,9 @@ class AccountProfileAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "seller", "category", "price", "is_active", "created_at")
+    list_display = ("name", "seller", "category", "live_code", "price", "is_active", "created_at")
     list_filter = ("category", "is_active", "created_at")
-    search_fields = ("name", "description", "seller__username")
+    search_fields = ("name", "description", "live_code", "seller__username")
     list_editable = ("is_active",)
     readonly_fields = ("created_at", "updated_at")
 

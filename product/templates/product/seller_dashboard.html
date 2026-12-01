@@ -1,29 +1,36 @@
 {% extends "product/base.html" %}
-{% block title %}Seller dashboard — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Seller dashboard" %} — Forma{% endblock %}
 {% block content %}
 <section class="dashboard-page page-section">
-  <div class="page-heading"><div><span class="eyebrow">{{ user.marketplace_profile.store_name|default:user.username }}</span><h1>Seller dashboard</h1></div><a class="button button-dark" href="{% url 'product_create' %}">Add a product +</a></div>
-  <div class="commission-notice"><strong>Marketplace fee: 2.5%</strong><span>For each order, you receive 97.5% of the product subtotal. COD orders also include a ৳50 buyer charge (৳47 courier / ৳3 platform).</span></div>
+  <div class="page-heading"><div><span class="eyebrow">{{ user.marketplace_profile.store_name|default:user.username }}</span><h1>{% trans "Seller dashboard" %}</h1></div><div class="dashboard-actions"><a class="button button-outline" href="{% url 'seller_chat_order' %}">{% trans "Create order from chat" %}</a><a class="button button-outline" href="{% url 'seller_inbound_messages' %}">{% trans "Chat inbox" %}</a><a class="button button-outline" href="{% url 'simulator' %}">{% trans "Simulator" %}</a><a class="button button-dark" href="{% url 'product_create' %}">{% trans "Add a product" %} +</a></div></div>
+  <div class="dashboard-stats">
+    <article><span>{% trans "Today's orders" %}</span><strong>{{ today_orders }}</strong></article>
+    <article><span>{% trans "Revenue today" %}</span><strong>৳{{ today_revenue }}</strong></article>
+    <article><span>{% trans "Pending payments" %}</span><strong>৳{{ pending_payments }}</strong></article>
+    <article><span>{% trans "Low-stock items" %}</span><strong>{{ low_stock_items }}</strong></article>
+  </div>
+  <div class="commission-notice"><strong>{% trans "Marketplace fee: 2.5%" %}</strong><span>{% trans "For each order, you receive 97.5% of the product subtotal. COD orders also include a ৳50 buyer charge (৳47 courier / ৳3 platform)." %}</span></div>
 
-  <section class="dashboard-section"><div class="section-title-row"><h2>Your products</h2><span>{{ products|length }} listed</span></div>
+  <section class="dashboard-section"><div class="section-title-row"><h2>{% trans "Your products" %}</h2><span>{% blocktrans with count=products|length %}{{ count }} listed{% endblocktrans %}</span></div>
     {% if products %}
-      <div class="table-wrap"><table class="market-table"><thead><tr><th>Product</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-      {% for product in products %}<tr><td><strong>{{ product.name }}</strong><small>{{ product.get_category_display }}</small></td><td>৳{{ product.price }}</td><td>{% if product.is_active %}<span class="status-pill status-good">Visible</span>{% else %}<span class="status-pill">Archived</span>{% endif %}</td><td class="table-actions"><a href="{% url 'product_edit' product.pk %}">Edit</a>{% if product.is_active %}<form method="post" action="{% url 'product_archive' product.pk %}">{% csrf_token %}<button type="submit">Archive</button></form>{% endif %}</td></tr>{% endfor %}
+      <div class="table-wrap"><table class="market-table"><thead><tr><th>{% trans "Product" %}</th><th>{% trans "Price" %}</th><th>{% trans "Stock" %}</th><th>{% trans "Status" %}</th><th>{% trans "Actions" %}</th></tr></thead><tbody>
+      {% for product in products %}<tr><td><strong>{{ product.name }}</strong><small>{{ product.get_category_display }}</small></td><td>৳{{ product.price }}</td><td>{{ product.stock }}{% if product.stock <= 3 %}<small class="low-stock">{% trans "Low stock" %}</small>{% endif %}</td><td>{% if product.is_active %}<span class="status-pill status-good">{% trans "Visible" %}</span>{% else %}<span class="status-pill">{% trans "Archived" %}</span>{% endif %}</td><td class="table-actions"><a href="{% url 'product_edit' product.pk %}">{% trans "Edit" %}</a><a href="{% url 'product_edit' product.pk %}#post-generator">{% trans "Generate post" %}</a>{% if product.is_active %}<form method="post" action="{% url 'product_archive' product.pk %}">{% csrf_token %}<button type="submit">{% trans "Archive" %}</button></form>{% endif %}</td></tr>{% endfor %}
       </tbody></table></div>
-    {% else %}<div class="empty-panel"><p>You have not listed a product yet.</p><a href="{% url 'product_create' %}">Add your first product</a></div>{% endif %}
+    {% else %}<div class="empty-panel"><p>{% trans "You have not listed a product yet." %}</p><a href="{% url 'product_create' %}">{% trans "Add your first product" %}</a></div>{% endif %}
   </section>
 
-  <section class="dashboard-section"><div class="section-title-row"><h2>Orders containing your products</h2><a href="{% url 'inbox' %}">Open messages ↗</a></div>
+  <section class="dashboard-section"><div class="section-title-row"><h2>{% trans "Orders containing your products" %}</h2><a href="{% url 'inbox' %}">{% trans "Open messages" %} ↗</a></div>
     {% if orders %}
-      <div class="table-wrap"><table class="market-table"><thead><tr><th>Order</th><th>Buyer</th><th>Products</th><th>Status</th><th>Your payout</th></tr></thead><tbody>
+      <div class="table-wrap"><table class="market-table"><thead><tr><th>{% trans "Order" %}</th><th>{% trans "Buyer" %}</th><th>{% trans "Products" %}</th><th>{% trans "Status" %}</th><th>{% trans "Your payout" %}</th></tr></thead><tbody>
       {% for order in orders %}<tr><td>#{{ order.pk }}<small>{{ order.created_at|date:"M j, Y" }}</small></td><td>{{ order.recipient_name }}</td><td>{% for item in order.items.all %}{% if item.seller_id == user.id %}{{ item.product_name }} × {{ item.quantity }}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}</td><td>{{ order.get_status_display }} · {{ order.get_payment_status_display }}</td><td>{% for settlement in order.settlements.all %}{% if settlement.seller_id == user.id %}৳{{ settlement.seller_amount }} · {{ settlement.get_payout_status_display }}{% endif %}{% endfor %}</td></tr>{% endfor %}
       </tbody></table></div>
-    {% else %}<div class="empty-panel"><p>No orders yet. Your products will appear here when buyers place an order.</p></div>{% endif %}
+    {% else %}<div class="empty-panel"><p>{% trans "No orders yet. Your products will appear here when buyers place an order." %}</p></div>{% endif %}
   </section>
-  <section class="dashboard-section"><div class="section-title-row"><h2>Your settlements</h2></div>
-    {% if settlements %}<div class="table-wrap"><table class="market-table"><thead><tr><th>Order</th><th>Product subtotal</th><th>2.5% platform fee</th><th>Seller amount</th><th>Payout</th></tr></thead><tbody>
+  <section class="dashboard-section"><div class="section-title-row"><h2>{% trans "Your settlements" %}</h2></div>
+    {% if settlements %}<div class="table-wrap"><table class="market-table"><thead><tr><th>{% trans "Order" %}</th><th>{% trans "Product subtotal" %}</th><th>{% trans "2.5% platform fee" %}</th><th>{% trans "Seller amount" %}</th><th>{% trans "Payout" %}</th></tr></thead><tbody>
     {% for settlement in settlements %}<tr><td><a href="{% url 'inbox' %}">#{{ settlement.order_id }}</a></td><td>৳{{ settlement.product_subtotal }}</td><td>৳{{ settlement.commission }}</td><td>৳{{ settlement.seller_amount }}</td><td>{{ settlement.get_payout_status_display }}</td></tr>{% endfor %}
-    </tbody></table></div>{% else %}<p class="muted-copy">Settlements are recorded as orders are placed.</p>{% endif %}
+    </tbody></table></div>{% else %}<p class="muted-copy">{% trans "Settlements are recorded as orders are placed." %}</p>{% endif %}
   </section>
 </section>
 {% endblock %}

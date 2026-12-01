@@ -1,13 +1,14 @@
 {% extends "product/base.html" %}
-{% block title %}Messages — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Messages" %} — Forma{% endblock %}
 {% block content %}
 <section class="page-section dashboard-page">
-  <div class="page-heading"><div><span class="eyebrow">Buyer and seller conversations</span><h1>Messages</h1></div></div>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Buyer and seller conversations" %}</span><h1>{% trans "Messages" %}</h1></div></div>
   {% if conversations %}<div class="conversation-list">{% for conversation in conversations %}
     <a class="conversation-card" href="{% url 'conversation_detail' conversation.pk %}">
-      <div><strong>{% if conversation.buyer_id == user.id %}{{ conversation.seller.marketplace_profile.store_name|default:conversation.seller.username }}{% else %}{{ conversation.buyer.username }}{% endif %}</strong><span>{% if conversation.product %}{{ conversation.product.name }}{% else %}Marketplace conversation{% endif %}</span></div>
-      <div class="conversation-last">{% with last_message=conversation.messages.last %}{% if last_message %}<span>{{ last_message.sender.username }}: {{ last_message.body|truncatechars:90 }}</span>{% else %}<span>No messages yet</span>{% endif %}{% endwith %}<small>{{ conversation.updated_at|date:"M j, Y H:i" }}</small></div>
+      <div><strong>{% if conversation.buyer_id == user.id %}{{ conversation.seller.marketplace_profile.store_name|default:conversation.seller.username }}{% else %}{{ conversation.buyer.username }}{% endif %}</strong><span>{% if conversation.product %}{{ conversation.product.name }}{% else %}{% trans "Marketplace conversation" %}{% endif %}</span></div>
+      <div class="conversation-last">{% with last_message=conversation.messages.last %}{% if last_message %}<span>{{ last_message.sender.username }}: {{ last_message.body|truncatechars:90 }}</span>{% else %}<span>{% trans "No messages yet" %}</span>{% endif %}{% endwith %}<small>{{ conversation.updated_at|date:"M j, Y H:i" }}</small></div>
     </a>
-  {% endfor %}</div>{% else %}<div class="empty-panel"><h2>No messages yet</h2><p>When you contact a seller or a buyer contacts your shop, the conversation will appear here.</p><a href="{% url 'home' %}#shop">Browse products</a></div>{% endif %}
+  {% endfor %}</div>{% else %}<div class="empty-panel"><h2>{% trans "No messages yet" %}</h2><p>{% trans "When you contact a seller or a buyer contacts your shop, the conversation will appear here." %}</p><a href="{% url 'home' %}#shop">{% trans "Browse products" %}</a></div>{% endif %}
 </section>
 {% endblock %}

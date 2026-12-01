@@ -1,10 +1,11 @@
 {% extends "product/base.html" %}
-{% block title %}{{ heading }} — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans heading %} — Forma{% endblock %}
 {% block content %}
 <section class="form-page"><div class="form-card wide-form">
-  <a class="back-link" href="{% url 'seller_dashboard' %}">← Seller dashboard</a>
-  <span class="eyebrow">Seller tools</span><h1>{{ heading }}</h1>
-  <p>Share clear details so buyers know exactly what they are ordering. Images: JPG, PNG, or WebP up to 5 MB. Optional video: MP4, WebM, or MOV up to 50 MB.</p>
+  <a class="back-link" href="{% url 'seller_dashboard' %}">← {% trans "Seller dashboard" %}</a>
+  <span class="eyebrow">{% trans "Seller tools" %}</span><h1>{% trans heading %}</h1>
+  <p>{% trans "Share clear details so buyers know exactly what they are ordering. Images: JPG, PNG, or WebP up to 5 MB. Optional video: MP4, WebM, or MOV up to 50 MB." %}</p>
   <form method="post" enctype="multipart/form-data" class="market-form">
     {% csrf_token %}
     {% for field in form %}
@@ -14,7 +15,32 @@
       </div>
     {% endfor %}
     {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
-    <button class="button button-dark form-submit" type="submit">Save product</button>
+    <button class="button button-dark form-submit" type="submit">{% trans "Save product" %}</button>
   </form>
+  {% if product %}
+    <section class="post-generator" id="post-generator">
+      <h2>{% trans "Generate Facebook post" %}</h2>
+      <p>{% trans "AI uses only this product's saved facts. Review and edit the draft; it is never published automatically." %}</p>
+      <form method="post" action="{% url 'product_generate_post' product.pk %}" class="market-form">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="generate">
+        {% for field in post_options %}
+          <div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+        {% endfor %}
+        {% if post_options.non_field_errors %}<div class="field-error">{{ post_options.non_field_errors }}</div>{% endif %}
+        <button class="button button-outline" type="submit">{% trans "Generate Facebook post" %}</button>
+      </form>
+      {% if post_draft != None %}
+        <form method="post" action="{% url 'product_generate_post' product.pk %}" class="market-form post-save-form">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="save">
+          <div class="form-row"><label for="post-draft">{% trans "Editable post draft" %}</label><textarea class="form-input" id="post-draft" name="text" rows="8" maxlength="5000">{{ post_draft }}</textarea>{% if post_save_form.text.errors %}<div class="field-error">{{ post_save_form.text.errors }}</div>{% endif %}</div>
+          <div class="form-row"><label for="{{ post_save_form.language.id_for_label }}">{% trans "Language" %}</label>{{ post_save_form.language }}{% for error in post_save_form.language.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+          {% if post_save_form.non_field_errors %}<div class="field-error">{{ post_save_form.non_field_errors }}</div>{% endif %}
+          <div class="post-actions"><button class="button button-dark" type="submit">{% trans "Save post draft" %}</button><button class="button button-outline" type="button" data-copy-target="post-draft">{% trans "Copy" %}</button><span data-copy-status aria-live="polite"></span></div>
+        </form>
+      {% endif %}
+    </section>
+  {% endif %}
 </div></section>
 {% endblock %}

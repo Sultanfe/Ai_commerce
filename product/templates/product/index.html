@@ -51,13 +51,14 @@
           <div class="market-product-body">
             <div class="product-card-top"><span class="category-label">{{ product.get_category_display }}</span><span class="market-price">৳{{ product.price }}</span></div>
             <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+            {% if not product.stock %}<span class="stock-status out-of-stock">Out of stock</span>{% endif %}
             <p class="seller-byline">Sold by {{ product.seller.marketplace_profile.store_name|default:product.seller.username }}</p>
             <div class="product-card-actions">
               <a class="text-link" href="{% url 'product_detail' product.pk %}">View details <span>↗</span></a>
               {% if account_role == "buyer" %}
                 <form method="post" action="{% url 'cart_add' product.pk %}">
                   {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-                  <button class="mini-add" type="submit" aria-label="Add {{ product.name }} to cart">Add to cart +</button>
+                  <button class="mini-add" type="submit" aria-label="Add {{ product.name }} to cart" {% if not product.stock %}disabled{% endif %}>Add to cart +</button>
                 </form>
               {% elif not user.is_authenticated %}
                 <a class="mini-add" href="{% url 'register_buyer' %}">Create buyer account</a>

@@ -6,8 +6,8 @@
   --white: #fff;
   --line: #e6e4dc;
   --olive: #59614d;
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --serif: "Noto Serif Bengali", "Playfair Display", Georgia, serif;
+  --sans: "Noto Sans Bengali", "DM Sans", "Noto Sans", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }

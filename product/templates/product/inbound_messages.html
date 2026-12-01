@@ -1,0 +1,47 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Chat inbox" %} — Forma{% endblock %}
+{% block content %}
+<section class="page-section dashboard-page">
+  <div class="page-heading">
+    <div><span class="eyebrow">{% trans "Seller tools" %}</span><h1>{% trans "Chat inbox" %}</h1></div>
+    <div class="dashboard-actions">
+      <a class="button button-outline" href="{% url 'simulator' %}">{% trans "Open simulator" %}</a>
+      <a class="button button-outline" href="{% url 'seller_dashboard' %}">{% trans "Seller dashboard" %}</a>
+    </div>
+  </div>
+  {% if inbound_messages %}
+    <div class="inbound-list">
+      {% for inbound in inbound_messages %}
+        <article class="inbound-card">
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">{{ inbound.get_channel_display }} · {{ inbound.created_at|date:"M j, Y H:i" }}</span>
+              <h2>{% if inbound.sender_name %}{{ inbound.sender_name }}{% else %}{% trans "Customer" %}{% endif %}</h2>
+              {% if inbound.sender_phone %}<p>{{ inbound.sender_phone }}</p>{% endif %}
+            </div>
+            <span class="status-pill">{% if inbound.handled %}{% trans "Handled" %}{% else %}{% trans "Needs review" %}{% endif %}</span>
+          </div>
+          <p class="inbound-text">{{ inbound.text }}</p>
+          <div class="dashboard-actions">
+            <a class="button button-dark" href="{% url 'seller_chat_order' %}?inbound_message_id={{ inbound.pk }}{% if inbound.channel == 'whatsapp' or inbound.channel == 'facebook' %}&amp;source={{ inbound.channel }}{% endif %}">{% trans "Extract order" %}</a>
+          </div>
+          {% if inbound.reply_text %}<p class="saved-reply"><strong>{% trans "Recorded reply" %}</strong><br>{{ inbound.reply_text }}</p>{% endif %}
+          <form method="post" action="{% url 'reply_to_inbound_message' inbound.pk %}" class="market-form inbound-reply-form">
+            {% csrf_token %}
+            <label for="reply-{{ inbound.pk }}">{% trans "Record a reply locally" %}</label>
+            <textarea class="form-input" id="reply-{{ inbound.pk }}" name="reply_text" rows="3" maxlength="4000" required>{{ inbound.reply_text }}</textarea>
+            <button class="button button-outline" type="submit">{% trans "Save reply" %}</button>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-panel">
+      <h2>{% trans "No incoming messages yet" %}</h2>
+      <p>{% trans "Create a simulated message or connect the verified WhatsApp webhook." %}</p>
+      <a class="button button-dark" href="{% url 'simulator' %}">{% trans "Open simulator" %}</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

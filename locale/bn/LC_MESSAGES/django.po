@@ -1,0 +1,1176 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 23:04+0600\n"
+"PO-Revision-Date: 2026-12-01 22:33+0600\n"
+"Last-Translator: Forma project\n"
+"Language-Team: Bengali\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\product\forms.py:22 .\product\forms.py:99
+msgid "Username"
+msgstr "ব্যবহারকারীর নাম"
+
+#: .\product\forms.py:23
+msgid "Email address"
+msgstr "ইমেইল ঠিকানা"
+
+#: .\product\forms.py:24 .\product\forms.py:133 .\product\forms.py:191
+msgid "Phone"
+msgstr "ফোন"
+
+#: .\product\forms.py:25
+msgid "Store name"
+msgstr "দোকানের নাম"
+
+#: .\product\forms.py:26
+msgid "National ID card number"
+msgstr "জাতীয় পরিচয়পত্র নম্বর"
+
+#: .\product\forms.py:35
+msgid "This username is already in use."
+msgstr "এই ব্যবহারকারীর নামটি ইতিমধ্যে ব্যবহৃত হচ্ছে।"
+
+#: .\product\forms.py:46
+msgid "An account with this email address already exists."
+msgstr "এই ইমেইল ঠিকানা দিয়ে একটি অ্যাকাউন্ট ইতিমধ্যে রয়েছে।"
+
+#: .\product\forms.py:53
+msgid "A national ID card number is required for seller accounts."
+msgstr "বিক্রেতা অ্যাকাউন্টের জন্য জাতীয় পরিচয়পত্র নম্বর প্রয়োজন।"
+
+#: .\product\forms.py:57
+msgid "Enter a valid 10, 13, or 17 digit Bangladesh NID number."
+msgstr "সঠিক ১০, ১৩ বা ১৭ অঙ্কের বাংলাদেশি জাতীয় পরিচয়পত্র নম্বর লিখুন।"
+
+#: .\product\forms.py:59
+msgid "This national ID number is already linked to an account."
+msgstr "এই জাতীয় পরিচয়পত্র নম্বরটি ইতিমধ্যে একটি অ্যাকাউন্টের সঙ্গে যুক্ত।"
+
+#: .\product\forms.py:65 .\product\forms.py:71
+msgid "Your password must contain at least 8 characters."
+msgstr "পাসওয়ার্ডে কমপক্ষে ৮টি অক্ষর থাকতে হবে।"
+
+#: .\product\forms.py:72
+msgid "Enter the same password again."
+msgstr "একই পাসওয়ার্ড আবার লিখুন।"
+
+#: .\product\forms.py:75
+msgid "Enter your 10, 13, or 17 digit Bangladesh NID number."
+msgstr "আপনার ১০, ১৩ বা ১৭ অঙ্কের বাংলাদেশি জাতীয় পরিচয়পত্র নম্বর লিখুন।"
+
+#: .\product\forms.py:79
+msgid "Choose a unique username."
+msgstr "একটি স্বতন্ত্র ব্যবহারকারীর নাম বেছে নিন।"
+
+#: .\product\forms.py:115
+msgid "Product name"
+msgstr "পণ্যের নাম"
+
+#: .\product\forms.py:116
+msgid "Category"
+msgstr "বিভাগ"
+
+#: .\product\forms.py:117
+msgid "Description"
+msgstr "বিবরণ"
+
+#: .\product\forms.py:118 .\product\templates\product\seller_dashboard.html:17
+msgid "Price"
+msgstr "দাম"
+
+#: .\product\forms.py:119 .\product\templates\product\seller_dashboard.html:17
+msgid "Stock"
+msgstr "মজুত"
+
+#: .\product\forms.py:120
+msgid "Product image"
+msgstr "পণ্যের ছবি"
+
+#: .\product\forms.py:121
+msgid "Product video"
+msgstr "পণ্যের ভিডিও"
+
+#: .\product\forms.py:132
+msgid "Recipient name"
+msgstr "প্রাপকের নাম"
+
+#: .\product\forms.py:134 .\product\forms.py:194
+msgid "Delivery address"
+msgstr "ডেলিভারির ঠিকানা"
+
+#: .\product\forms.py:135
+msgid "Payment method"
+msgstr "পেমেন্টের পদ্ধতি"
+
+#: .\product\forms.py:136
+msgid "Transaction ID"
+msgstr "লেনদেন আইডি"
+
+#: .\product\forms.py:146
+msgid "Cash on delivery (+৳50)"
+msgstr "ক্যাশ অন ডেলিভারি (+৳৫০)"
+
+#: .\product\forms.py:158
+msgid "Enter the transaction ID after paying to the marketplace number."
+msgstr "মার্কেটপ্লেস নম্বরে পেমেন্ট করার পর লেনদেন আইডি লিখুন।"
+
+#: .\product\forms.py:166 .\product\templates\product\conversation.html:13
+msgid "Your message"
+msgstr "আপনার বার্তা"
+
+#: .\product\forms.py:167
+msgid "Write a message..."
+msgstr "বার্তা লিখুন..."
+
+#: .\product\forms.py:174
+msgid "Subject"
+msgstr "বিষয়"
+
+#: .\product\forms.py:174
+msgid "Details"
+msgstr "বিস্তারিত"
+
+#: .\product\forms.py:179 .\product\forms.py:197
+msgid "Order source"
+msgstr "অর্ডারের উৎস"
+
+#: .\product\forms.py:180 .\product\models.py:174
+msgid "Manual"
+msgstr "ম্যানুয়াল"
+
+#: .\product\forms.py:181 .\product\models.py:172 .\product\models.py:311
+msgid "WhatsApp"
+msgstr "হোয়াটসঅ্যাপ"
+
+#: .\product\forms.py:182 .\product\models.py:173 .\product\models.py:312
+msgid "Facebook"
+msgstr "ফেসবুক"
+
+#: .\product\forms.py:184 .\product\forms.py:293
+msgid "Customer message"
+msgstr "ক্রেতার বার্তা"
+
+#: .\product\forms.py:190
+msgid "Customer name"
+msgstr "ক্রেতার নাম"
+
+#: .\product\forms.py:201
+msgid "Unmatched text"
+msgstr "মেলেনি এমন লেখা"
+
+#: .\product\forms.py:207
+msgid "Notes"
+msgstr "নোট"
+
+#: .\product\forms.py:214
+msgid "Enter a valid Bangladesh mobile number."
+msgstr "সঠিক বাংলাদেশি মোবাইল নম্বর লিখুন।"
+
+#: .\product\forms.py:222
+msgid "Choose a product"
+msgstr "একটি পণ্য বেছে নিন"
+
+#: .\product\forms.py:223
+#: .\product\templates\product\chat_order_review.html:28
+#: .\product\templates\product\seller_dashboard.html:17
+msgid "Product"
+msgstr "পণ্য"
+
+#: .\product\forms.py:229
+#: .\product\templates\product\chat_order_review.html:33
+msgid "Quantity"
+msgstr "পরিমাণ"
+
+#: .\product\forms.py:247
+msgid "This product is out of stock."
+msgstr "এই পণ্যটি মজুত নেই।"
+
+#: .\product\forms.py:249
+#, python-format
+msgid "Only %(stock)s unit(s) are in stock."
+msgstr "মজুত আছে মাত্র %(stock)sটি।"
+
+#: .\product\forms.py:262
+msgid "Add at least one in-stock product."
+msgstr "মজুত আছে এমন অন্তত একটি পণ্য যোগ করুন।"
+
+#: .\product\forms.py:274 .\product\forms.py:284
+#: .\product\templates\product\product_form.html:38
+msgid "Language"
+msgstr "ভাষা"
+
+#: .\product\forms.py:275
+msgid "Tone"
+msgstr "ভঙ্গি"
+
+#: .\product\forms.py:276
+msgid "Friendly"
+msgstr "বন্ধুত্বপূর্ণ"
+
+#: .\product\forms.py:277
+msgid "Professional"
+msgstr "পেশাদার"
+
+#: .\product\forms.py:278
+msgid "Festive"
+msgstr "উৎসবমুখর"
+
+#: .\product\forms.py:283
+msgid "Post text"
+msgstr "পোস্টের লেখা"
+
+#: .\product\forms.py:288
+msgid "Simulated channel"
+msgstr "সিমুলেট করা চ্যানেল"
+
+#: .\product\forms.py:289
+msgid "Sender name"
+msgstr "প্রেরকের নাম"
+
+#: .\product\forms.py:290
+msgid "Sender phone"
+msgstr "প্রেরকের ফোন"
+
+#: .\product\forms.py:306
+msgid "Your reply"
+msgstr "আপনার উত্তর"
+
+#: .\product\models.py:14 .\product\templates\product\seller_dashboard.html:25
+msgid "Buyer"
+msgstr "ক্রেতা"
+
+#: .\product\models.py:14
+msgid "Seller"
+msgstr "বিক্রেতা"
+
+#: .\product\models.py:35
+msgid "Clothing"
+msgstr "পোশাক"
+
+#: .\product\models.py:36
+msgid "Home"
+msgstr "গৃহসামগ্রী"
+
+#: .\product\models.py:37
+msgid "Accessories"
+msgstr "অনুষঙ্গ"
+
+#: .\product\models.py:38
+msgid "Electronics"
+msgstr "ইলেকট্রনিকস"
+
+#: .\product\models.py:39
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: .\product\models.py:84
+msgid "Bangla"
+msgstr "বাংলা"
+
+#: .\product\models.py:85
+msgid "English"
+msgstr "ইংরেজি"
+
+#: .\product\models.py:86
+msgid "Bangla and English"
+msgstr "বাংলা ও ইংরেজি"
+
+#: .\product\models.py:141
+msgid "bKash"
+msgstr "বিকাশ"
+
+#: .\product\models.py:142
+msgid "Rocket"
+msgstr "রকেট"
+
+#: .\product\models.py:143
+msgid "Cash on delivery"
+msgstr "ক্যাশ অন ডেলিভারি"
+
+#: .\product\models.py:151
+msgid "Pending review"
+msgstr "পর্যালোচনার অপেক্ষায়"
+
+#: .\product\models.py:152
+msgid "Confirmed"
+msgstr "নিশ্চিত"
+
+#: .\product\models.py:153
+msgid "Shipped"
+msgstr "পাঠানো হয়েছে"
+
+#: .\product\models.py:154
+msgid "Delivered"
+msgstr "ডেলিভারি সম্পন্ন"
+
+#: .\product\models.py:155
+msgid "Cancelled"
+msgstr "বাতিল"
+
+#: .\product\models.py:161
+msgid "Awaiting payment"
+msgstr "পেমেন্টের অপেক্ষায়"
+
+#: .\product\models.py:162
+msgid "Awaiting admin verification"
+msgstr "অ্যাডমিন যাচাইয়ের অপেক্ষায়"
+
+#: .\product\models.py:163
+msgid "Paid / collected"
+msgstr "পরিশোধিত / সংগ্রহ করা হয়েছে"
+
+#: .\product\models.py:171
+msgid "Web"
+msgstr "ওয়েব"
+
+#: .\product\models.py:241
+msgid "Pending payout"
+msgstr "বিক্রেতাকে পরিশোধের অপেক্ষায়"
+
+#: .\product\models.py:242
+msgid "Paid to seller"
+msgstr "বিক্রেতাকে পরিশোধ করা হয়েছে"
+
+#: .\product\models.py:243
+msgid "Voided"
+msgstr "বাতিল করা হয়েছে"
+
+#: .\product\models.py:313 .\product\templates\product\seller_dashboard.html:6
+msgid "Simulator"
+msgstr "সিমুলেটর"
+
+#: .\product\models.py:343
+msgid "Open"
+msgstr "খোলা"
+
+#: .\product\models.py:344
+msgid "Under review"
+msgstr "পর্যালোচনাধীন"
+
+#: .\product\models.py:345
+msgid "Resolved"
+msgstr "সমাধান হয়েছে"
+
+#: .\product\models.py:346
+msgid "Dismissed"
+msgstr "খারিজ করা হয়েছে"
+
+#: .\product\templates\product\base.html:9
+msgid "Forma marketplace"
+msgstr "Forma মার্কেটপ্লেস"
+
+#: .\product\templates\product\base.html:18
+msgid "Bangladesh marketplace · Pay with bKash, Rocket, or cash on delivery"
+msgstr "বাংলাদেশি মার্কেটপ্লেস · বিকাশ, রকেট অথবা ক্যাশ অন ডেলিভারিতে পেমেন্ট করুন"
+
+#: .\product\templates\product\base.html:21
+msgid "Main navigation"
+msgstr "প্রধান নেভিগেশন"
+
+#: .\product\templates\product\base.html:22
+msgid "Shop"
+msgstr "কেনাকাটা"
+
+#: .\product\templates\product\base.html:24
+#: .\product\templates\product\conversation.html:6
+#: .\product\templates\product\inbox.html:3
+#: .\product\templates\product\inbox.html:6
+msgid "Messages"
+msgstr "বার্তা"
+
+#: .\product\templates\product\base.html:25
+#: .\product\templates\product\chat_order_input.html:7
+#: .\product\templates\product\inbound_messages.html:10
+#: .\product\templates\product\product_form.html:6
+#: .\product\templates\product\seller_dashboard.html:3
+#: .\product\templates\product\seller_dashboard.html:6
+msgid "Seller dashboard"
+msgstr "বিক্রেতা ড্যাশবোর্ড"
+
+#: .\product\templates\product\base.html:25
+#: .\product\templates\product\order_detail.html:6
+#: .\product\templates\product\orders.html:3
+#: .\product\templates\product\orders.html:6
+msgid "My orders"
+msgstr "আমার অর্ডার"
+
+#: .\product\templates\product\base.html:26
+msgid "Admin"
+msgstr "অ্যাডমিন"
+
+#: .\product\templates\product\base.html:36
+msgid "Cart"
+msgstr "কার্ট"
+
+#: .\product\templates\product\base.html:37
+msgid "Sign out"
+msgstr "সাইন আউট"
+
+#: .\product\templates\product\base.html:39
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+#: .\product\templates\product\base.html:40
+msgid "Join Forma"
+msgstr "Forma-তে যোগ দিন"
+
+#: .\product\templates\product\base.html:52
+msgid "Good finds, from independent sellers in Bangladesh."
+msgstr "বাংলাদেশের স্বতন্ত্র বিক্রেতাদের কাছ থেকে দারুণ সব পণ্য।"
+
+#: .\product\templates\product\base.html:53
+msgid "Sell on Forma"
+msgstr "Forma-তে বিক্রি করুন"
+
+#: .\product\templates\product\base.html:53
+msgid "Contact"
+msgstr "যোগাযোগ"
+
+#: .\product\templates\product\cart.html:3
+#: .\product\templates\product\cart.html:6
+msgid "Your cart"
+msgstr "আপনার কার্ট"
+
+#: .\product\templates\product\cart.html:6
+msgid "Ready when you are"
+msgstr "আপনি প্রস্তুত হলেই আমরা প্রস্তুত"
+
+#: .\product\templates\product\cart.html:6
+msgid "Continue shopping"
+msgstr "কেনাকাটা চালিয়ে যান"
+
+#: .\product\templates\product\cart.html:11
+#, python-format
+msgid "Sold by %(store)s"
+msgstr "%(store)s বিক্রি করছেন"
+
+#: .\product\templates\product\cart.html:11
+#, python-format
+msgid "৳%(price)s each"
+msgstr "প্রতিটি ৳%(price)s"
+
+#: .\product\templates\product\cart.html:12
+msgid "Qty"
+msgstr "পরিমাণ"
+
+#: .\product\templates\product\cart.html:12
+msgid "Update"
+msgstr "আপডেট"
+
+#: .\product\templates\product\cart.html:12
+#, python-format
+msgid "Set to 0 to remove · %(stock)s in stock"
+msgstr "সরাতে ০ দিন · মজুত আছে %(stock)sটি"
+
+#: .\product\templates\product\cart.html:15
+msgid "Summary"
+msgstr "সারসংক্ষেপ"
+
+#: .\product\templates\product\cart.html:15
+#: .\product\templates\product\checkout.html:32
+#: .\product\templates\product\seller_dashboard.html:31
+msgid "Product subtotal"
+msgstr "পণ্যের উপমোট"
+
+#: .\product\templates\product\cart.html:15
+msgid ""
+"Delivery charges depend on your payment method. Cash on delivery adds ৳50."
+msgstr ""
+"ডেলিভারি চার্জ পেমেন্ট পদ্ধতির ওপর নির্ভর করে। ক্যাশ অন ডেলিভারিতে ৳৫০ যোগ হবে।"
+
+#: .\product\templates\product\cart.html:15
+msgid "Continue to checkout"
+msgstr "চেকআউটে এগিয়ে যান"
+
+#: .\product\templates\product\cart.html:16
+msgid "Your cart is empty"
+msgstr "আপনার কার্ট খালি"
+
+#: .\product\templates\product\cart.html:16
+msgid "Browse the marketplace and find something you love."
+msgstr "মার্কেটপ্লেস ঘুরে আপনার পছন্দের কিছু খুঁজে নিন।"
+
+#: .\product\templates\product\cart.html:16
+#: .\product\templates\product\inbox.html:12
+#: .\product\templates\product\orders.html:12
+msgid "Browse products"
+msgstr "পণ্য দেখুন"
+
+#: .\product\templates\product\chat_order_input.html:3
+#: .\product\templates\product\chat_order_input.html:9
+msgid "Draft an order from a chat"
+msgstr "চ্যাট থেকে অর্ডারের খসড়া তৈরি করুন"
+
+#: .\product\templates\product\chat_order_input.html:8
+#: .\product\templates\product\inbound_messages.html:7
+#: .\product\templates\product\product_form.html:7
+msgid "Seller tools"
+msgstr "বিক্রেতার টুল"
+
+#: .\product\templates\product\chat_order_input.html:10
+msgid ""
+"Paste a customer message in Bangla, Banglish, or English. AI prepares a "
+"draft; review and confirm every detail before an order is created."
+msgstr ""
+"ক্রেতার বাংলা, বাংলিশ বা ইংরেজি বার্তা পেস্ট করুন। AI একটি খসড়া তৈরি করবে; অর্ডার "
+"তৈরির আগে প্রতিটি তথ্য যাচাই করে নিশ্চিত করুন।"
+
+#: .\product\templates\product\chat_order_input.html:23
+msgid "Extract a draft for review"
+msgstr "যাচাইয়ের জন্য খসড়া তৈরি করুন"
+
+#: .\product\templates\product\chat_order_review.html:3
+#: .\product\templates\product\chat_order_review.html:9
+msgid "Review and edit this order"
+msgstr "এই অর্ডারটি যাচাই ও সম্পাদনা করুন"
+
+#: .\product\templates\product\chat_order_review.html:7
+msgid "Start another draft"
+msgstr "আরেকটি খসড়া শুরু করুন"
+
+#: .\product\templates\product\chat_order_review.html:8
+msgid "Seller approval required"
+msgstr "বিক্রেতার অনুমোদন প্রয়োজন"
+
+#: .\product\templates\product\chat_order_review.html:10
+msgid ""
+"No order exists until you confirm. Product prices shown here come from your "
+"product catalog."
+msgstr ""
+"আপনি নিশ্চিত না করা পর্যন্ত কোনো অর্ডার তৈরি হবে না। এখানে দেখানো পণ্যের দাম "
+"আপনার পণ্যের তালিকা থেকে নেওয়া হয়েছে।"
+
+#: .\product\templates\product\chat_order_review.html:21
+msgid "Order items"
+msgstr "অর্ডারের পণ্য"
+
+#: .\product\templates\product\chat_order_review.html:37
+msgid "Remove this row"
+msgstr "এই সারিটি সরান"
+
+#: .\product\templates\product\chat_order_review.html:40
+msgid "Confirm and create order"
+msgstr "নিশ্চিত করে অর্ডার তৈরি করুন"
+
+#: .\product\templates\product\checkout.html:3
+#: .\product\templates\product\checkout.html:7
+msgid "Checkout"
+msgstr "চেকআউট"
+
+#: .\product\templates\product\checkout.html:6
+msgid "Return to cart"
+msgstr "কার্টে ফিরে যান"
+
+#: .\product\templates\product\checkout.html:7
+msgid "Delivery and payment"
+msgstr "ডেলিভারি ও পেমেন্ট"
+
+#: .\product\templates\product\checkout.html:11
+msgid "Delivery details"
+msgstr "ডেলিভারির তথ্য"
+
+#: .\product\templates\product\checkout.html:17
+msgid "Choose payment"
+msgstr "পেমেন্ট পদ্ধতি বেছে নিন"
+
+#: .\product\templates\product\checkout.html:20
+msgid "Mobile wallet payment"
+msgstr "মোবাইল ওয়ালেটে পেমেন্ট"
+
+#: .\product\templates\product\checkout.html:20
+msgid ""
+"Send the order total to the selected marketplace number, then enter the "
+"transaction ID. An admin verifies each payment before the order is confirmed."
+msgstr ""
+"নির্বাচিত মার্কেটপ্লেস নম্বরে অর্ডারের মোট টাকা পাঠিয়ে লেনদেন আইডি লিখুন। অর্ডার "
+"নিশ্চিত করার আগে অ্যাডমিন প্রতিটি পেমেন্ট যাচাই করেন।"
+
+#: .\product\templates\product\checkout.html:21
+msgid "bKash:"
+msgstr "বিকাশ:"
+
+#: .\product\templates\product\checkout.html:22
+msgid "Rocket:"
+msgstr "রকেট:"
+
+#: .\product\templates\product\checkout.html:24
+msgid ""
+"Mobile wallet numbers are not configured yet. Cash on delivery is available "
+"if enabled."
+msgstr ""
+"মোবাইল ওয়ালেট নম্বর এখনো সেট করা হয়নি। চালু থাকলে ক্যাশ অন ডেলিভারি ব্যবহার করা "
+"যাবে।"
+
+#: .\product\templates\product\checkout.html:25
+msgid "bKash/Rocket transaction ID"
+msgstr "বিকাশ/রকেট লেনদেন আইডি"
+
+#: .\product\templates\product\checkout.html:25
+msgid "Required for mobile wallet payment; leave blank for cash on delivery."
+msgstr "মোবাইল ওয়ালেট পেমেন্টের জন্য প্রয়োজন; ক্যাশ অন ডেলিভারিতে খালি রাখুন।"
+
+#: .\product\templates\product\checkout.html:27
+msgid "Place order"
+msgstr "অর্ডার করুন"
+
+#: .\product\templates\product\checkout.html:28
+msgid "Do not enter your wallet PIN or password on this website."
+msgstr "এই ওয়েবসাইটে আপনার ওয়ালেটের পিন বা পাসওয়ার্ড লিখবেন না।"
+
+#: .\product\templates\product\checkout.html:30
+msgid "Order summary"
+msgstr "অর্ডারের সারসংক্ষেপ"
+
+#: .\product\templates\product\checkout.html:33
+#, python-format
+msgid "Product seller commission (2.5%%)"
+msgstr "পণ্যের ওপর বিক্রেতা কমিশন (২.৫%%)"
+
+#: .\product\templates\product\checkout.html:34
+msgid ""
+"Seller commission is deducted from the seller payout, not added to your "
+"product total."
+msgstr ""
+"বিক্রেতার কমিশন বিক্রেতার প্রাপ্য টাকা থেকে কাটা হয়; আপনার পণ্যের মোট দামে যোগ হয় "
+"না।"
+
+#: .\product\templates\product\checkout.html:35
+msgid "Cash-on-delivery fee if selected"
+msgstr "ক্যাশ অন ডেলিভারি বেছে নিলে চার্জ"
+
+#: .\product\templates\product\checkout.html:36
+#, python-format
+msgid ""
+"For COD, the ৳50 delivery fee is split: ৳47 courier and ৳3 marketplace. "
+"Seller earnings are 97.5%% of product sales."
+msgstr ""
+"ক্যাশ অন ডেলিভারিতে ৳৫০ ডেলিভারি চার্জের মধ্যে ৳৪৭ কুরিয়ার এবং ৳৩ মার্কেটপ্লেস "
+"পায়। বিক্রেতা পণ্যের বিক্রয়মূল্যের ৯৭.৫%% পান।"
+
+#: .\product\templates\product\complaint_form.html:3
+msgid "Report an order issue"
+msgstr "অর্ডার নিয়ে সমস্যা জানান"
+
+#: .\product\templates\product\complaint_form.html:6
+#: .\product\templates\product\order_detail.html:3
+#: .\product\templates\product\order_detail.html:7
+#: .\product\templates\product\orders.html:8
+#, python-format
+msgid "Order #%(id)s"
+msgstr "অর্ডার #%(id)s"
+
+#: .\product\templates\product\complaint_form.html:7
+msgid "Customer support"
+msgstr "ক্রেতা সহায়তা"
+
+#: .\product\templates\product\complaint_form.html:7
+msgid "Report an issue"
+msgstr "সমস্যা জানান"
+
+#: .\product\templates\product\complaint_form.html:8
+msgid ""
+"Your complaint is sent to the marketplace admin for review. Include clear "
+"details about what happened."
+msgstr ""
+"আপনার অভিযোগটি পর্যালোচনার জন্য মার্কেটপ্লেস অ্যাডমিনের কাছে পাঠানো হবে। কী ঘটেছে "
+"তা স্পষ্টভাবে লিখুন।"
+
+#: .\product\templates\product\complaint_form.html:11
+msgid "Send complaint"
+msgstr "অভিযোগ পাঠান"
+
+#: .\product\templates\product\conversation.html:3
+#: .\product\templates\product\conversation.html:7
+msgid "Conversation"
+msgstr "কথোপকথন"
+
+#: .\product\templates\product\conversation.html:7
+#, python-format
+msgid "About %(name)s"
+msgstr "%(name)s সম্পর্কে"
+
+#: .\product\templates\product\conversation.html:7
+msgid "Marketplace messages"
+msgstr "মার্কেটপ্লেসের বার্তা"
+
+#: .\product\templates\product\conversation.html:9
+msgid "Start the conversation with a message."
+msgstr "একটি বার্তা দিয়ে কথোপকথন শুরু করুন।"
+
+#: .\product\templates\product\conversation.html:11
+msgid "Suggest reply"
+msgstr "উত্তরের পরামর্শ দিন"
+
+#: .\product\templates\product\conversation.html:11
+msgid "Suggestion only — review and edit before sending."
+msgstr "শুধু পরামর্শ — পাঠানোর আগে যাচাই ও সম্পাদনা করুন।"
+
+#: .\product\templates\product\conversation.html:13
+msgid "Send message"
+msgstr "বার্তা পাঠান"
+
+#: .\product\templates\product\inbound_messages.html:3
+#: .\product\templates\product\inbound_messages.html:7
+#: .\product\templates\product\seller_dashboard.html:6
+#: .\product\templates\product\simulator.html:7
+msgid "Chat inbox"
+msgstr "চ্যাট ইনবক্স"
+
+#: .\product\templates\product\inbound_messages.html:9
+#: .\product\templates\product\inbound_messages.html:43
+msgid "Open simulator"
+msgstr "সিমুলেটর খুলুন"
+
+#: .\product\templates\product\inbound_messages.html:20
+msgid "Customer"
+msgstr "ক্রেতা"
+
+#: .\product\templates\product\inbound_messages.html:23
+msgid "Handled"
+msgstr "পরিচালিত"
+
+#: .\product\templates\product\inbound_messages.html:23
+msgid "Needs review"
+msgstr "যাচাই প্রয়োজন"
+
+#: .\product\templates\product\inbound_messages.html:27
+msgid "Extract order"
+msgstr "অর্ডার শনাক্ত করুন"
+
+#: .\product\templates\product\inbound_messages.html:29
+msgid "Recorded reply"
+msgstr "রেকর্ড করা উত্তর"
+
+#: .\product\templates\product\inbound_messages.html:32
+msgid "Record a reply locally"
+msgstr "স্থানীয়ভাবে উত্তর সংরক্ষণ করুন"
+
+#: .\product\templates\product\inbound_messages.html:34
+msgid "Save reply"
+msgstr "উত্তর সংরক্ষণ করুন"
+
+#: .\product\templates\product\inbound_messages.html:41
+msgid "No incoming messages yet"
+msgstr "এখনো কোনো বার্তা আসেনি"
+
+#: .\product\templates\product\inbound_messages.html:42
+msgid "Create a simulated message or connect the verified WhatsApp webhook."
+msgstr "একটি পরীক্ষামূলক বার্তা তৈরি করুন অথবা যাচাইকৃত WhatsApp webhook সংযুক্ত করুন।"
+
+#: .\product\templates\product\inbox.html:6
+msgid "Buyer and seller conversations"
+msgstr "ক্রেতা ও বিক্রেতার কথোপকথন"
+
+#: .\product\templates\product\inbox.html:9
+msgid "Marketplace conversation"
+msgstr "মার্কেটপ্লেসের কথোপকথন"
+
+#: .\product\templates\product\inbox.html:10
+#: .\product\templates\product\inbox.html:12
+msgid "No messages yet"
+msgstr "এখনো কোনো বার্তা নেই"
+
+#: .\product\templates\product\inbox.html:12
+msgid ""
+"When you contact a seller or a buyer contacts your shop, the conversation "
+"will appear here."
+msgstr ""
+"আপনি কোনো বিক্রেতার সঙ্গে যোগাযোগ করলে বা কোনো ক্রেতা আপনার দোকানে যোগাযোগ করলে "
+"কথোপকথন এখানে দেখা যাবে।"
+
+#: .\product\templates\product\order_detail.html:7
+#, python-format
+msgid "Placed %(date)s"
+msgstr "%(date)s তারিখে অর্ডার করা হয়েছে"
+
+#: .\product\templates\product\order_detail.html:9
+msgid "Items"
+msgstr "পণ্য"
+
+#: .\product\templates\product\order_detail.html:9
+msgid "Seller:"
+msgstr "বিক্রেতা:"
+
+#: .\product\templates\product\order_detail.html:10
+msgid "Delivery"
+msgstr "ডেলিভারি"
+
+#: .\product\templates\product\order_detail.html:10
+msgid "Transaction reference:"
+msgstr "লেনদেনের রেফারেন্স:"
+
+#: .\product\templates\product\order_detail.html:11
+msgid "Complaints"
+msgstr "অভিযোগ"
+
+#: .\product\templates\product\order_detail.html:12
+msgid "Report a problem with this order"
+msgstr "এই অর্ডারের সমস্যা জানান"
+
+#: .\product\templates\product\order_detail.html:13
+msgid "Payment breakdown"
+msgstr "পেমেন্টের বিস্তারিত"
+
+#: .\product\templates\product\order_detail.html:14
+#: .\product\templates\product\seller_dashboard.html:25
+msgid "Products"
+msgstr "পণ্য"
+
+#: .\product\templates\product\order_detail.html:15
+msgid "Order total"
+msgstr "অর্ডারের মোট"
+
+#: .\product\templates\product\order_detail.html:16
+#, python-format
+msgid "Platform fee from sellers (2.5%%)"
+msgstr "বিক্রেতার কাছ থেকে প্ল্যাটফর্ম ফি (২.৫%%)"
+
+#: .\product\templates\product\order_detail.html:17
+msgid "COD fee"
+msgstr "ক্যাশ অন ডেলিভারি ফি"
+
+#: .\product\templates\product\order_detail.html:17
+msgid "Courier share"
+msgstr "কুরিয়ারের অংশ"
+
+#: .\product\templates\product\order_detail.html:17
+msgid "platform share"
+msgstr "প্ল্যাটফর্মের অংশ"
+
+#: .\product\templates\product\order_detail.html:18
+msgid "Seller payouts"
+msgstr "বিক্রেতার প্রাপ্য"
+
+#: .\product\templates\product\order_detail.html:18
+msgid "Fee"
+msgstr "ফি"
+
+#: .\product\templates\product\order_detail.html:19
+msgid "Admin update"
+msgstr "অ্যাডমিনের আপডেট"
+
+#: .\product\templates\product\orders.html:6
+msgid "Your purchases"
+msgstr "আপনার কেনাকাটা"
+
+#: .\product\templates\product\orders.html:6
+msgid "Keep browsing"
+msgstr "ব্রাউজ করা চালিয়ে যান"
+
+#: .\product\templates\product\orders.html:10
+msgid "Order details"
+msgstr "অর্ডারের বিবরণ"
+
+#: .\product\templates\product\orders.html:12
+msgid "No orders yet"
+msgstr "এখনো কোনো অর্ডার নেই"
+
+#: .\product\templates\product\orders.html:12
+msgid "Your orders and delivery updates will appear here."
+msgstr "আপনার অর্ডার ও ডেলিভারির আপডেট এখানে দেখা যাবে।"
+
+#: .\product\templates\product\product_form.html:8
+msgid ""
+"Share clear details so buyers know exactly what they are ordering. Images: "
+"JPG, PNG, or WebP up to 5 MB. Optional video: MP4, WebM, or MOV up to 50 MB."
+msgstr ""
+"ক্রেতারা ঠিক কী কিনছেন তা বুঝতে স্পষ্ট বিবরণ দিন। ছবি: সর্বোচ্চ ৫ এমবি JPG, PNG বা "
+"WebP। ঐচ্ছিক ভিডিও: সর্বোচ্চ ৫০ এমবি MP4, WebM বা MOV।"
+
+#: .\product\templates\product\product_form.html:18
+msgid "Save product"
+msgstr "পণ্য সংরক্ষণ করুন"
+
+#: .\product\templates\product\product_form.html:22
+#: .\product\templates\product\product_form.html:31
+msgid "Generate Facebook post"
+msgstr "ফেসবুক পোস্ট তৈরি করুন"
+
+#: .\product\templates\product\product_form.html:23
+msgid ""
+"AI uses only this product's saved facts. Review and edit the draft; it is "
+"never published automatically."
+msgstr ""
+"AI শুধু এই পণ্যের সংরক্ষিত তথ্য ব্যবহার করে। খসড়াটি যাচাই ও সম্পাদনা করুন; এটি কখনো "
+"স্বয়ংক্রিয়ভাবে প্রকাশ করা হয় না।"
+
+#: .\product\templates\product\product_form.html:37
+msgid "Editable post draft"
+msgstr "সম্পাদনাযোগ্য পোস্টের খসড়া"
+
+#: .\product\templates\product\product_form.html:40
+msgid "Save post draft"
+msgstr "পোস্টের খসড়া সংরক্ষণ করুন"
+
+#: .\product\templates\product\product_form.html:40
+msgid "Copy"
+msgstr "কপি"
+
+#: .\product\templates\product\seller_dashboard.html:6
+msgid "Create order from chat"
+msgstr "চ্যাট থেকে অর্ডার তৈরি করুন"
+
+#: .\product\templates\product\seller_dashboard.html:6 .\product\views.py:638
+msgid "Add a product"
+msgstr "পণ্য যোগ করুন"
+
+#: .\product\templates\product\seller_dashboard.html:8
+msgid "Today's orders"
+msgstr "আজকের অর্ডার"
+
+#: .\product\templates\product\seller_dashboard.html:9
+msgid "Revenue today"
+msgstr "আজকের বিক্রয়"
+
+#: .\product\templates\product\seller_dashboard.html:10
+msgid "Pending payments"
+msgstr "বকেয়া পেমেন্ট"
+
+#: .\product\templates\product\seller_dashboard.html:11
+msgid "Low-stock items"
+msgstr "কম মজুতের পণ্য"
+
+#: .\product\templates\product\seller_dashboard.html:13
+#, python-format
+msgid "Marketplace fee: 2.5%%"
+msgstr "মার্কেটপ্লেস ফি: ২.৫%%"
+
+#: .\product\templates\product\seller_dashboard.html:13
+#, python-format
+msgid ""
+"For each order, you receive 97.5%% of the product subtotal. COD orders also "
+"include a ৳50 buyer charge (৳47 courier / ৳3 platform)."
+msgstr ""
+"প্রতিটি অর্ডারে আপনি পণ্যের উপমোটের ৯৭.৫%% পাবেন। ক্যাশ অন ডেলিভারি অর্ডারে "
+"ক্রেতার কাছ থেকে ৳৫০ নেওয়া হয় (৳৪৭ কুরিয়ার / ৳৩ প্ল্যাটফর্ম)।"
+
+#: .\product\templates\product\seller_dashboard.html:15
+msgid "Your products"
+msgstr "আপনার পণ্য"
+
+#: .\product\templates\product\seller_dashboard.html:15
+#, python-format
+msgid "%(count)s listed"
+msgstr "%(count)sটি তালিকাভুক্ত"
+
+#: .\product\templates\product\seller_dashboard.html:17
+#: .\product\templates\product\seller_dashboard.html:25
+msgid "Status"
+msgstr "অবস্থা"
+
+#: .\product\templates\product\seller_dashboard.html:17
+msgid "Actions"
+msgstr "কার্যক্রম"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Low stock"
+msgstr "মজুত কম"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Visible"
+msgstr "দৃশ্যমান"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Archived"
+msgstr "আর্কাইভ করা"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Generate post"
+msgstr "পোস্ট তৈরি করুন"
+
+#: .\product\templates\product\seller_dashboard.html:18
+msgid "Archive"
+msgstr "আর্কাইভ"
+
+#: .\product\templates\product\seller_dashboard.html:20
+msgid "You have not listed a product yet."
+msgstr "আপনি এখনো কোনো পণ্য তালিকাভুক্ত করেননি।"
+
+#: .\product\templates\product\seller_dashboard.html:20
+msgid "Add your first product"
+msgstr "আপনার প্রথম পণ্য যোগ করুন"
+
+#: .\product\templates\product\seller_dashboard.html:23
+msgid "Orders containing your products"
+msgstr "আপনার পণ্য থাকা অর্ডার"
+
+#: .\product\templates\product\seller_dashboard.html:23
+msgid "Open messages"
+msgstr "বার্তা খুলুন"
+
+#: .\product\templates\product\seller_dashboard.html:25
+#: .\product\templates\product\seller_dashboard.html:31
+msgid "Order"
+msgstr "অর্ডার"
+
+#: .\product\templates\product\seller_dashboard.html:25
+msgid "Your payout"
+msgstr "আপনার প্রাপ্য"
+
+#: .\product\templates\product\seller_dashboard.html:28
+msgid ""
+"No orders yet. Your products will appear here when buyers place an order."
+msgstr ""
+
+#: .\product\templates\product\seller_dashboard.html:30
+msgid "Your settlements"
+msgstr "আপনার নিষ্পত্তি"
+
+#: .\product\templates\product\seller_dashboard.html:31
+#, python-format
+msgid "2.5%% platform fee"
+msgstr "২.৫%% প্ল্যাটফর্ম ফি"
+
+#: .\product\templates\product\seller_dashboard.html:31
+msgid "Seller amount"
+msgstr "বিক্রেতার প্রাপ্য"
+
+#: .\product\templates\product\seller_dashboard.html:31
+msgid "Payout"
+msgstr "পরিশোধ"
+
+#: .\product\templates\product\seller_dashboard.html:33
+msgid "Settlements are recorded as orders are placed."
+msgstr "অর্ডার জমা পড়লে নিষ্পত্তির হিসাব সংরক্ষিত হয়।"
+
+#: .\product\templates\product\simulator.html:3
+msgid "Message simulator"
+msgstr "বার্তা সিমুলেটর"
+
+#: .\product\templates\product\simulator.html:8
+msgid "Development tool"
+msgstr "ডেভেলপমেন্ট টুল"
+
+#: .\product\templates\product\simulator.html:9
+msgid "Simulate a customer message"
+msgstr "ক্রেতার বার্তা সিমুলেট করুন"
+
+#: .\product\templates\product\simulator.html:10
+msgid ""
+"Add a fake WhatsApp or Facebook message to your inbox. It will not contact "
+"an external service."
+msgstr ""
+"আপনার ইনবক্সে একটি ভুয়া WhatsApp বা Facebook বার্তা যোগ করুন। এটি কোনো বাহ্যিক "
+"সেবায় যোগাযোগ করবে না।"
+
+#: .\product\templates\product\simulator.html:20
+msgid "Add to inbox"
+msgstr "ইনবক্সে যোগ করুন"
+
+#: .\product\views.py:122
+msgid "Your account is ready."
+msgstr "আপনার অ্যাকাউন্ট প্রস্তুত।"
+
+#: .\product\views.py:167
+#, python-format
+msgid "%(name)s is out of stock."
+msgstr "%(name)s মজুত নেই।"
+
+#: .\product\views.py:172 .\product\views.py:240
+#, python-format
+msgid "Only %(stock)s unit(s) of %(name)s are in stock."
+msgstr "%(name)s মজুত আছে মাত্র %(stock)sটি।"
+
+#: .\product\views.py:180
+#, python-format
+msgid "%(name)s was added to your cart."
+msgstr "%(name)s আপনার কার্টে যোগ করা হয়েছে।"
+
+#: .\product\views.py:232
+#, python-format
+msgid "You can order at most %(quantity)s units of one product."
+msgstr "একটি পণ্যের সর্বোচ্চ %(quantity)sটি অর্ডার করতে পারবেন।"
+
+#: .\product\views.py:255
+msgid "Add an available product before checkout."
+msgstr "চেকআউটের আগে মজুত আছে এমন পণ্য যোগ করুন।"
+
+#: .\product\views.py:292
+msgid ""
+"Stock changed while you were checking out. Review your cart and try again."
+msgstr "চেকআউটের সময় মজুত পরিবর্তিত হয়েছে। কার্ট যাচাই করে আবার চেষ্টা করুন।"
+
+#: .\product\views.py:299
+msgid ""
+"Your order was submitted. Mobile-wallet payments require admin verification."
+msgstr "আপনার অর্ডার জমা হয়েছে। মোবাইল ওয়ালেট পেমেন্ট অ্যাডমিনকে যাচাই করতে হবে।"
+
+#: .\product\views.py:337
+msgid "Your complaint was sent to the marketplace admin."
+msgstr "আপনার অভিযোগটি মার্কেটপ্লেস অ্যাডমিনের কাছে পাঠানো হয়েছে।"
+
+#: .\product\views.py:389 .\product\views.py:435
+msgid "This message is unavailable."
+msgstr "এই বার্তাটি পাওয়া যাচ্ছে না।"
+
+#: .\product\views.py:414
+msgid "Stock changed. Review the available quantity and try again."
+msgstr "মজুত পরিবর্তিত হয়েছে। উপলভ্য পরিমাণ যাচাই করে আবার চেষ্টা করুন।"
+
+#: .\product\views.py:421
+#, python-format
+msgid "Order #%(id)s was created after your confirmation."
+msgstr "আপনার নিশ্চিত করার পর অর্ডার #%(id)s তৈরি হয়েছে।"
+
+#: .\product\views.py:442
+msgid "AI extraction is unavailable. You can still add the order manually."
+msgstr "AI তথ্য বের করতে পারছে না। আপনি এখনো হাতে অর্ডার যোগ করতে পারবেন।"
+
+#: .\product\views.py:508
+msgid "The simulated message was added to your inbox."
+msgstr "পরীক্ষামূলক বার্তাটি আপনার ইনবক্সে যোগ করা হয়েছে।"
+
+#: .\product\views.py:520
+msgid "Enter a reply of no more than 4,000 characters."
+msgstr "৪,০০০ অক্ষরের মধ্যে একটি উত্তর লিখুন।"
+
+#: .\product\views.py:527
+msgid "Your reply was recorded locally."
+msgstr "আপনার উত্তর স্থানীয়ভাবে সংরক্ষণ করা হয়েছে।"
+
+#: .\product\views.py:636
+msgid "Your product is now listed."
+msgstr "আপনার পণ্য এখন তালিকাভুক্ত হয়েছে।"
+
+#: .\product\views.py:647
+msgid "Your product was updated."
+msgstr "আপনার পণ্য আপডেট করা হয়েছে।"
+
+#: .\product\views.py:651
+msgid "Edit product"
+msgstr "পণ্য সম্পাদনা করুন"
+
+#: .\product\views.py:677
+msgid "AI post generation is unavailable. Try again later."
+msgstr "AI পোস্ট তৈরি করতে পারছে না। পরে আবার চেষ্টা করুন।"
+
+#: .\product\views.py:695
+msgid "Your Facebook post draft was saved."
+msgstr "আপনার ফেসবুক পোস্টের খসড়া সংরক্ষিত হয়েছে।"
+
+#: .\product\views.py:718
+msgid "Your product is no longer visible in the marketplace."
+msgstr "আপনার পণ্যটি এখন আর মার্কেটপ্লেসে দেখা যাচ্ছে না।"
+
+#: .\product\views.py:781
+msgid "Reply suggestions are limited to 20 per seller per hour."
+msgstr "প্রতি বিক্রেতা প্রতি ঘণ্টায় সর্বোচ্চ ২০টি উত্তরের পরামর্শ পেতে পারেন।"
+
+#: .\product\views.py:788
+msgid "AI reply suggestion is unavailable. You can write a reply yourself."
+msgstr "AI উত্তরের পরামর্শ দিতে পারছে না। আপনি নিজে উত্তর লিখতে পারেন।"

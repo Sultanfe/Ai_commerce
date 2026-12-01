@@ -1,13 +1,14 @@
 {% extends "product/base.html" %}
-{% block title %}My orders — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "My orders" %} — Forma{% endblock %}
 {% block content %}
 <section class="page-section dashboard-page">
-  <div class="page-heading"><div><span class="eyebrow">Your purchases</span><h1>My orders</h1></div><a class="text-link" href="{% url 'home' %}#shop">Keep browsing <span>↗</span></a></div>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Your purchases" %}</span><h1>{% trans "My orders" %}</h1></div><a class="text-link" href="{% url 'home' %}#shop">{% trans "Keep browsing" %} <span>↗</span></a></div>
   {% if orders %}<div class="order-list">
-    {% for order in orders %}<article class="order-card"><div class="order-card-heading"><div><span class="eyebrow">Order #{{ order.pk }}</span><small>{{ order.created_at|date:"F j, Y" }}</small></div><span class="status-pill">{{ order.get_status_display }}</span></div>
+    {% for order in orders %}<article class="order-card"><div class="order-card-heading"><div><span class="eyebrow">{% blocktrans with id=order.pk %}Order #{{ id }}{% endblocktrans %}</span><small>{{ order.created_at|date:"F j, Y" }}</small></div><span class="status-pill">{{ order.get_status_display }}</span></div>
       <div class="order-preview">{% for item in order.items.all %}<span>{{ item.product_name }} × {{ item.quantity }}</span>{% endfor %}</div>
-      <div class="order-card-footer"><span>{{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</span><strong>৳{{ order.total }}</strong><a class="text-link" href="{% url 'order_detail' order.pk %}">Order details <span>↗</span></a></div>
+      <div class="order-card-footer"><span>{{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</span><strong>৳{{ order.total }}</strong><a class="text-link" href="{% url 'order_detail' order.pk %}">{% trans "Order details" %} <span>↗</span></a></div>
     </article>{% endfor %}
-  </div>{% else %}<div class="empty-panel"><h2>No orders yet</h2><p>Your orders and delivery updates will appear here.</p><a href="{% url 'home' %}#shop">Browse products</a></div>{% endif %}
+  </div>{% else %}<div class="empty-panel"><h2>{% trans "No orders yet" %}</h2><p>{% trans "Your orders and delivery updates will appear here." %}</p><a href="{% url 'home' %}#shop">{% trans "Browse products" %}</a></div>{% endif %}
 </section>
 {% endblock %}

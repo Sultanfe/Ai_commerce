@@ -1,0 +1,44 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Review and edit this order" %} — Forma{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card wide-form">
+    <a class="back-link" href="{% url 'seller_chat_order' %}">← {% trans "Start another draft" %}</a>
+    <span class="eyebrow">{% trans "Seller approval required" %}</span>
+    <h1>{% trans "Review and edit this order" %}</h1>
+    <p>{% trans "No order exists until you confirm. Product prices shown here come from your product catalog." %}</p>
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        {% if field.is_hidden %}{{ field }}{% else %}<div class="form-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>{% endif %}
+      {% endfor %}
+      <h2 class="review-products-heading">{% trans "Order items" %}</h2>
+      {{ item_formset.management_form }}
+      {% if item_formset.non_form_errors %}<div class="field-error">{{ item_formset.non_form_errors }}</div>{% endif %}
+      {% for item_form in item_formset %}
+        <div class="review-item">
+          {% for hidden in item_form.hidden_fields %}{{ hidden }}{% endfor %}
+          <div class="form-row">
+            <label for="{{ item_form.product.id_for_label }}">{% trans "Product" %}</label>
+            {{ item_form.product }}
+            {% for error in item_form.product.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="form-row">
+            <label for="{{ item_form.quantity.id_for_label }}">{% trans "Quantity" %}</label>
+            {{ item_form.quantity }}
+            {% for error in item_form.quantity.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+          </div>
+          {% if item_form.DELETE %}<label class="delete-item">{{ item_form.DELETE }} {% trans "Remove this row" %}</label>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="button button-dark form-submit" type="submit" name="action" value="confirm">{% trans "Confirm and create order" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

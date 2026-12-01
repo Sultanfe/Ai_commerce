@@ -1,17 +1,18 @@
 {% extends "product/base.html" %}
-{% block title %}Your cart — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Your cart" %} — Forma{% endblock %}
 {% block content %}
 <section class="page-section checkout-page">
-  <div class="page-heading"><div><span class="eyebrow">Ready when you are</span><h1>Your cart</h1></div><a class="text-link" href="{% url 'home' %}#shop">Continue shopping <span>↗</span></a></div>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Ready when you are" %}</span><h1>{% trans "Your cart" %}</h1></div><a class="text-link" href="{% url 'home' %}#shop">{% trans "Continue shopping" %} <span>↗</span></a></div>
   {% if rows %}
     <div class="cart-layout"><div class="cart-list">
       {% for row in rows %}<article class="cart-row">
         <a class="cart-row-image" href="{% url 'product_detail' row.product.pk %}">{% if row.product.image %}<img src="{{ row.product.image.url }}" alt="{{ row.product.name }}">{% else %}<span class="product-placeholder">Forma</span>{% endif %}</a>
-        <div class="cart-row-detail"><a href="{% url 'product_detail' row.product.pk %}"><strong>{{ row.product.name }}</strong></a><span>Sold by {{ row.product.seller.marketplace_profile.store_name|default:row.product.seller.username }}</span><span>৳{{ row.product.price }} each</span>
-          <form class="quantity-form" method="post" action="{% url 'cart_update' row.product.pk %}">{% csrf_token %}<label>Qty <input type="number" name="quantity" min="0" max="20" value="{{ row.quantity }}"></label><button type="submit">Update</button><small>Set to 0 to remove</small></form>
+        <div class="cart-row-detail"><a href="{% url 'product_detail' row.product.pk %}"><strong>{{ row.product.name }}</strong></a><span>{% blocktrans with store=row.product.seller.marketplace_profile.store_name|default:row.product.seller.username %}Sold by {{ store }}{% endblocktrans %}</span><span>{% blocktrans with price=row.product.price %}৳{{ price }} each{% endblocktrans %}</span>
+          <form class="quantity-form" method="post" action="{% url 'cart_update' row.product.pk %}">{% csrf_token %}<label>{% trans "Qty" %} <input type="number" name="quantity" min="0" max="{{ row.product.stock }}" value="{{ row.quantity }}"></label><button type="submit">{% trans "Update" %}</button><small>{% blocktrans with stock=row.product.stock %}Set to 0 to remove · {{ stock }} in stock{% endblocktrans %}</small></form>
         </div><strong class="cart-line-total">৳{{ row.line_total }}</strong>
       </article>{% endfor %}
-    </div><aside class="cart-summary"><h2>Summary</h2><div class="summary-row"><span>Product subtotal</span><strong>৳{{ subtotal }}</strong></div><p>Delivery charges depend on your payment method. Cash on delivery adds ৳50.</p><a class="button button-dark full-button" href="{% url 'checkout' %}">Continue to checkout <span>↗</span></a></aside></div>
-  {% else %}<div class="empty-panel"><h2>Your cart is empty</h2><p>Browse the marketplace and find something you love.</p><a class="button button-dark" href="{% url 'home' %}#shop">Browse products</a></div>{% endif %}
+    </div><aside class="cart-summary"><h2>{% trans "Summary" %}</h2><div class="summary-row"><span>{% trans "Product subtotal" %}</span><strong>৳{{ subtotal }}</strong></div><p>{% trans "Delivery charges depend on your payment method. Cash on delivery adds ৳50." %}</p><a class="button button-dark full-button" href="{% url 'checkout' %}">{% trans "Continue to checkout" %} <span>↗</span></a></aside></div>
+  {% else %}<div class="empty-panel"><h2>{% trans "Your cart is empty" %}</h2><p>{% trans "Browse the marketplace and find something you love." %}</p><a class="button button-dark" href="{% url 'home' %}#shop">{% trans "Browse products" %}</a></div>{% endif %}
 </section>
 {% endblock %}

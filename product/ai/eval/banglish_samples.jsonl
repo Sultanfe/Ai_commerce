@@ -1,0 +1,31 @@
+{"message":"Apu, Jamdani saree ta ekta lagbe. Phone 01712345678, address Mirpur","expected_items":[{"product":"Jamdani saree","quantity":1}]}
+{"message":"Jute tote bag duita lagbe, pathaben please","expected_items":[{"product":"Jute tote bag","quantity":2}]}
+{"message":"Nakshi kantha dui pis den","expected_items":[{"product":"Nakshi kantha","quantity":2}]}
+{"message":"Ceramic mug 2ta chai","expected_items":[{"product":"Ceramic mug","quantity":2}]}
+{"message":"Block print kurti ta lagbe","expected_items":[{"product":"Block print kurti","quantity":1}]}
+{"message":"Handmade candle ৩টা lagbe apu","expected_items":[{"product":"Handmade candle","quantity":3}]}
+{"message":"Bamboo basket ekta pathaben","expected_items":[{"product":"Bamboo basket","quantity":1}]}
+{"message":"Pearl earrings tin ta nibo","expected_items":[{"product":"Pearl earrings","quantity":3}]}
+{"message":"jamdhani saree 2 ta lagbe, address: Dhanmondi","expected_items":[{"product":"Jamdani saree","quantity":2}]}
+{"message":"jute tote bag duta lagbe plz","expected_items":[{"product":"Jute tote bag","quantity":2}]}
+{"message":"nakshi kantha ১টা চাই","expected_items":[{"product":"Nakshi kantha","quantity":1}]}
+{"message":"ceramic mug duita pathaben, phone +8801712345678","expected_items":[{"product":"Ceramic mug","quantity":2}]}
+{"message":"block print kurti dui ta lagbe","expected_items":[{"product":"Block print kurti","quantity":2}]}
+{"message":"handmade candle 2 pcs please","expected_items":[{"product":"Handmade candle","quantity":2}]}
+{"message":"bamboo basket চারটা lagbe","expected_items":[{"product":"Bamboo basket","quantity":4}]}
+{"message":"pearl earrings 2ta lagbe. Name: Rupa, phone 880 1712 345678","expected_items":[{"product":"Pearl earrings","quantity":2}]}
+{"message":"Apu velvet sofa ta lagbe 1ta","expected_items":[],"expect_unmatched":true}
+{"message":"Do you have a red leather jacket? pathaben one","expected_items":[],"expect_unmatched":true}
+{"message":"Jamdani saree 1ta and jute tote bag duita lagbe","expected_items":[{"product":"Jamdani saree","quantity":1},{"product":"Jute tote bag","quantity":2}]}
+{"message":"ceramic mug 2ta + handmade candle 3ta chai","expected_items":[{"product":"Ceramic mug","quantity":2},{"product":"Handmade candle","quantity":3}]}
+{"message":"Bamboo basket ekta, pearl earrings two pcs","expected_items":[{"product":"Bamboo basket","quantity":1},{"product":"Pearl earrings","quantity":2}]}
+{"message":"Nakshi kantha duita and block print kurti ekta pathaben","expected_items":[{"product":"Nakshi kantha","quantity":2},{"product":"Block print kurti","quantity":1}]}
+{"message":"Apu 01712345678, Jamdani saree ta den","expected_items":[{"product":"Jamdani saree","quantity":1}]}
+{"message":"Jute tote bag 2ta lagbe phone +880 1712-345678, address: Uttara","expected_items":[{"product":"Jute tote bag","quantity":2}]}
+{"message":"নাম: মিতা, Jamdani saree একটা চাই, ঠিকানা: ঢাকা","expected_items":[{"product":"Jamdani saree","quantity":1}]}
+{"message":"Nakshi kantha dui pis pathaben. address nai ekhono","expected_items":[{"product":"Nakshi kantha","quantity":2}]}
+{"message":"ceramic mug ta lagbe, 01812345678","expected_items":[{"product":"Ceramic mug","quantity":1}]}
+{"message":"Block print kurti ৫টা লাগবে","expected_items":[{"product":"Block print kurti","quantity":5}]}
+{"message":"Handmade candle duto chai. 017 1234 5678","expected_items":[{"product":"Handmade candle","quantity":2}]}
+{"message":"Bamboo basket 2 pcs and pearl earrings 1ta lagbe","expected_items":[{"product":"Bamboo basket","quantity":2},{"product":"Pearl earrings","quantity":1}]}
+{"message":"Apnader latest phone ta lagbe? price koto?","expected_items":[],"expect_unmatched":true}

@@ -1,0 +1,27 @@
+{% extends "product/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Draft an order from a chat" %} — Forma{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card wide-form">
+    <a class="back-link" href="{% url 'seller_dashboard' %}">← {% trans "Seller dashboard" %}</a>
+    <span class="eyebrow">{% trans "Seller tools" %}</span>
+    <h1>{% trans "Draft an order from a chat" %}</h1>
+    <p>{% trans "Paste a customer message in Bangla, Banglish, or English. AI prepares a draft; review and confirm every detail before an order is created." %}</p>
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        {% if field.is_hidden %}{{ field }}{% else %}
+          <div class="form-row">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+      <button class="button button-dark form-submit" type="submit" name="action" value="extract">{% trans "Extract a draft for review" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

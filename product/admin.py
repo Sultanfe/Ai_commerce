@@ -7,12 +7,15 @@ from .models import (
     Complaint,
     Conversation,
     ConversationMessage,
+    GeneratedPost,
+    InboundMessage,
     Order,
     OrderItem,
     PaymentSettings,
     Product,
     SellerSettlement,
 )
+from .services import cancel_order
 
 admin.site.unregister(User)
 
@@ -41,7 +44,14 @@ class AccountProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "role", "phone", "store_name", "created_at")
     list_filter = ("role",)
     search_fields = ("user__username", "user__email", "phone", "store_name")
-    readonly_fields = ("created_at",)
+    exclude = ("national_id_number",)
+    readonly_fields = ("created_at", "masked_national_id_number")
+
+    @admin.display(description="National ID (last 3 digits)")
+    def masked_national_id_number(self, obj):
+        if not obj.national_id_number:
+            return "Not provided"
+        return "*" * max(0, len(obj.national_id_number) - 3) + obj.national_id_number[-3:]
 
 
 @admin.register(Product)
@@ -63,7 +73,7 @@ class OrderItemInline(admin.TabularInline):
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     list_display = (
-        "id", "buyer", "payment_method", "payment_status", "status",
+        "id", "buyer", "source", "payment_method", "payment_status", "status",
         "item_subtotal", "platform_commission", "delivery_fee", "total", "created_at",
     )
     list_filter = ("status", "payment_status", "payment_method", "created_at")
@@ -80,6 +90,17 @@ class OrderAdmin(admin.ModelAdmin):
         "total", "admin_note", "created_at",
     )
     inlines = [OrderItemInline]
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if obj.status == Order.CANCELLED:
+            cancel_order(obj.pk)
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        if obj and obj.stock_restored_at:
+            return (*fields, "status")
+        return fields
 
 
 @admin.register(SellerSettlement)
@@ -132,3 +153,20 @@ class ConversationMessageAdmin(admin.ModelAdmin):
     list_display = ("conversation", "sender", "created_at")
     search_fields = ("body", "sender__username")
     readonly_fields = ("conversation", "sender", "body", "created_at")
+
+
+@admin.register(GeneratedPost)
+class GeneratedPostAdmin(admin.ModelAdmin):
+    list_display = ("product", "language", "created_at")
+    list_filter = ("language", "created_at")
+    search_fields = ("product__name", "text")
+    readonly_fields = ("product", "text", "language", "created_at")
+
+
+@admin.register(InboundMessage)
+class InboundMessageAdmin(admin.ModelAdmin):
+    list_display = ("id", "seller", "channel", "sender_name", "sender_phone", "handled", "created_at")
+    list_filter = ("channel", "handled", "created_at")
+    search_fields = ("seller__username", "sender_name", "sender_phone")
+    readonly_fields = ("seller", "channel", "sender_name", "sender_phone", "text", "reply_text", "created_at")
+    fields = ("seller", "channel", "sender_name", "sender_phone", "text", "reply_text", "handled", "created_at")

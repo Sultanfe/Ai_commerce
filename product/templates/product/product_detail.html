@@ -12,6 +12,7 @@
       <span class="eyebrow">{{ product.get_category_display }}</span>
       <h1>{{ product.name }}</h1>
       <p class="detail-price">৳{{ product.price }}</p>
+      {% if product.stock %}<p class="stock-status">{{ product.stock }} in stock</p>{% else %}<p class="stock-status out-of-stock">Out of stock</p>{% endif %}
       <div class="detail-description">{{ product.description|linebreaks }}</div>
       <div class="seller-panel"><span class="eyebrow">Sold by</span><strong>{{ product.seller.marketplace_profile.store_name|default:product.seller.username }}</strong>
         {% if user.is_authenticated and account_role == "buyer" %}
@@ -21,7 +22,7 @@
         {% endif %}
       </div>
       {% if account_role == "buyer" %}
-        <form method="post" action="{% url 'cart_add' product.pk %}" class="detail-add-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'cart' %}"><button class="button button-dark" type="submit">Add to cart <span>+</span></button></form>
+        <form method="post" action="{% url 'cart_add' product.pk %}" class="detail-add-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'cart' %}"><button class="button button-dark" type="submit" {% if not product.stock %}disabled{% endif %}>Add to cart <span>+</span></button></form>
       {% elif not user.is_authenticated %}
         <a class="button button-dark" href="{% url 'register_buyer' %}">Create a buyer account <span>↗</span></a>
       {% endif %}

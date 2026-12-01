@@ -1,38 +1,39 @@
 {% extends "product/base.html" %}
-{% block title %}Checkout — Forma{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Checkout" %} — Forma{% endblock %}
 {% block content %}
 <section class="page-section checkout-page">
-  <a class="back-link" href="{% url 'cart' %}">← Return to cart</a>
-  <div class="page-heading"><div><span class="eyebrow">Delivery and payment</span><h1>Checkout</h1></div></div>
+  <a class="back-link" href="{% url 'cart' %}">← {% trans "Return to cart" %}</a>
+  <div class="page-heading"><div><span class="eyebrow">{% trans "Delivery and payment" %}</span><h1>{% trans "Checkout" %}</h1></div></div>
   <div class="cart-layout checkout-layout">
     <form method="post" class="form-card checkout-form">
       {% csrf_token %}
-      <h2>Delivery details</h2>
+      <h2>{% trans "Delivery details" %}</h2>
       {% for field in form %}
         {% if field.name != "payment_method" and field.name != "payment_reference" %}
           <div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
         {% endif %}
       {% endfor %}
-      <h2 class="checkout-subheading">Choose payment</h2>
+      <h2 class="checkout-subheading">{% trans "Choose payment" %}</h2>
       <div class="form-row payment-options">{{ form.payment_method }}{% for error in form.payment_method.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
       {% if payment_settings.bkash_number or payment_settings.rocket_number %}
-        <div class="payment-instructions"><strong>Mobile wallet payment</strong><p>Send the order total to the selected marketplace number, then enter the transaction ID. An admin verifies each payment before the order is confirmed.</p>
-          {% if payment_settings.bkash_number %}<span>bKash: <strong>{{ payment_settings.bkash_number }}</strong></span>{% endif %}
-          {% if payment_settings.rocket_number %}<span>Rocket: <strong>{{ payment_settings.rocket_number }}</strong></span>{% endif %}
+        <div class="payment-instructions"><strong>{% trans "Mobile wallet payment" %}</strong><p>{% trans "Send the order total to the selected marketplace number, then enter the transaction ID. An admin verifies each payment before the order is confirmed." %}</p>
+          {% if payment_settings.bkash_number %}<span>{% trans "bKash:" %} <strong>{{ payment_settings.bkash_number }}</strong></span>{% endif %}
+          {% if payment_settings.rocket_number %}<span>{% trans "Rocket:" %} <strong>{{ payment_settings.rocket_number }}</strong></span>{% endif %}
         </div>
-      {% else %}<p class="muted-copy">Mobile wallet numbers are not configured yet. Cash on delivery is available if enabled.</p>{% endif %}
-      <div class="form-row"><label for="{{ form.payment_reference.id_for_label }}">bKash/Rocket transaction ID</label>{{ form.payment_reference }}<div class="form-help">Required for mobile wallet payment; leave blank for cash on delivery.</div>{% for error in form.payment_reference.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
+      {% else %}<p class="muted-copy">{% trans "Mobile wallet numbers are not configured yet. Cash on delivery is available if enabled." %}</p>{% endif %}
+      <div class="form-row"><label for="{{ form.payment_reference.id_for_label }}">{% trans "bKash/Rocket transaction ID" %}</label>{{ form.payment_reference }}<div class="form-help">{% trans "Required for mobile wallet payment; leave blank for cash on delivery." %}</div>{% for error in form.payment_reference.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>
       {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
-      <button class="button button-dark form-submit" type="submit" {% if not form.payment_method.choices %}disabled{% endif %}>Place order</button>
-      <p class="secure-note">Do not enter your wallet PIN or password on this website.</p>
+      <button class="button button-dark form-submit" type="submit" {% if not form.payment_method.choices %}disabled{% endif %}>{% trans "Place order" %}</button>
+      <p class="secure-note">{% trans "Do not enter your wallet PIN or password on this website." %}</p>
     </form>
-    <aside class="cart-summary"><h2>Order summary</h2>
+    <aside class="cart-summary"><h2>{% trans "Order summary" %}</h2>
       {% for row in rows %}<div class="summary-row"><span>{{ row.product.name }} × {{ row.quantity }}</span><strong>৳{{ row.line_total }}</strong></div>{% endfor %}
-      <div class="summary-row"><span>Product subtotal</span><strong>৳{{ subtotal }}</strong></div>
-      <div class="summary-row"><span>Product seller commission (2.5%)</span><strong>৳{{ commission_estimate }}</strong></div>
-      <p>Seller commission is deducted from the seller payout, not added to your product total.</p>
-      <div class="summary-row"><span>Cash-on-delivery fee if selected</span><strong>৳{{ cod_fee }}</strong></div>
-      <p>For COD, the ৳50 delivery fee is split: ৳47 courier and ৳3 marketplace. Seller earnings are 97.5% of product sales.</p>
+      <div class="summary-row"><span>{% trans "Product subtotal" %}</span><strong>৳{{ subtotal }}</strong></div>
+      <div class="summary-row"><span>{% trans "Product seller commission (2.5%)" %}</span><strong>৳{{ commission_estimate }}</strong></div>
+      <p>{% trans "Seller commission is deducted from the seller payout, not added to your product total." %}</p>
+      <div class="summary-row"><span>{% trans "Cash-on-delivery fee if selected" %}</span><strong>৳{{ cod_fee }}</strong></div>
+      <p>{% trans "For COD, the ৳50 delivery fee is split: ৳47 courier and ৳3 marketplace. Seller earnings are 97.5% of product sales." %}</p>
     </aside>
   </div>
 </section>

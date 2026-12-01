@@ -1,0 +1,12 @@
+{% extends "product/base.html" %}
+{% block title %}Conversation — Forma{% endblock %}
+{% block content %}
+<section class="page-section conversation-page">
+  <a class="back-link" href="{% url 'inbox' %}">← Messages</a>
+  <div class="page-heading"><div><span class="eyebrow">{% if conversation.product %}About {{ conversation.product.name }}{% else %}Marketplace messages{% endif %}</span><h1>Conversation</h1></div></div>
+  <div class="conversation-thread">
+    <div class="thread-messages">{% for message in message_list %}<article class="thread-message {% if message.sender_id == user.id %}own-message{% endif %}"><div><strong>{{ message.sender.username }}</strong><time>{{ message.created_at|date:"M j, Y H:i" }}</time></div><p>{{ message.body|linebreaksbr }}</p></article>{% empty %}<p class="muted-copy">Start the conversation with a message.</p>{% endfor %}</div>
+    <form method="post" class="market-form message-form">{% csrf_token %}<div class="form-row"><label for="{{ form.body.id_for_label }}">Your message</label>{{ form.body }}{% for error in form.body.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div><button class="button button-dark" type="submit">Send message</button></form>
+  </div>
+</section>
+{% endblock %}

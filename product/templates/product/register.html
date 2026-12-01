@@ -1,0 +1,26 @@
+{% extends "product/base.html" %}
+{% block title %}Create a {{ role }} account — Forma{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <span class="eyebrow">Join the marketplace</span>
+    <h1>Create a {{ role }} account</h1>
+    {% if role == "seller" %}<p>List your products, talk with buyers, and track your orders.</p>{% else %}<p>Browse local products, message sellers, and place orders.</p>{% endif %}
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-row">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="form-help">{{ field.help_text|safe }}</div>{% endif %}
+          {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+      <button class="button button-dark form-submit" type="submit">Create {{ role }} account</button>
+    </form>
+    <p class="form-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+    {% if role == "seller" %}<p class="form-switch">Shopping instead? <a href="{% url 'register_buyer' %}">Create a buyer account</a></p>{% else %}<p class="form-switch">Want to sell? <a href="{% url 'register_seller' %}">Create a seller account</a></p>{% endif %}
+  </div>
+</section>
+{% endblock %}

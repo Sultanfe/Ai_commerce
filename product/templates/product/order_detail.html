@@ -1,0 +1,21 @@
+{% extends "product/base.html" %}
+{% block title %}Order #{{ order.pk }} — Forma{% endblock %}
+{% block content %}
+<section class="page-section order-detail-page">
+  <a class="back-link" href="{% url 'orders' %}">← My orders</a>
+  <div class="page-heading"><div><span class="eyebrow">Placed {{ order.created_at|date:"F j, Y" }}</span><h1>Order #{{ order.pk }}</h1></div><span class="status-pill">{{ order.get_status_display }}</span></div>
+  <div class="order-detail-grid"><div>
+    <section class="info-panel"><h2>Items</h2>{% for item in order.items.all %}<div class="summary-row"><span>{{ item.product_name }} × {{ item.quantity }}<small>Seller: {{ item.seller.marketplace_profile.store_name|default:item.seller.username }}</small></span><strong>৳{{ item.line_total }}</strong></div>{% endfor %}</section>
+    <section class="info-panel"><h2>Delivery</h2><p>{{ order.recipient_name }} · {{ order.phone }}</p><p>{{ order.delivery_address|linebreaksbr }}</p><p>{{ order.get_payment_method_display }} · {{ order.get_payment_status_display }}</p>{% if order.payment_reference %}<p>Transaction reference: {{ order.payment_reference }}</p>{% endif %}</section>
+    {% if order.complaints.all %}<section class="info-panel"><h2>Complaints</h2>{% for complaint in order.complaints.all %}<p><strong>{{ complaint.subject }}</strong> · {{ complaint.get_status_display }}</p>{% endfor %}</section>{% endif %}
+    {% if order.status != "cancelled" %}<a class="button button-outline" href="{% url 'create_complaint' order.pk %}">Report a problem with this order</a>{% endif %}
+  </div><aside class="cart-summary"><h2>Payment breakdown</h2>
+    <div class="summary-row"><span>Products</span><strong>৳{{ order.item_subtotal }}</strong></div>
+    <div class="summary-row"><span>Order total</span><strong>৳{{ order.total }}</strong></div>
+    <div class="summary-row"><span>Platform fee from sellers (2.5%)</span><strong>৳{{ order.platform_commission }}</strong></div>
+    {% if order.payment_method == "cod" %}<div class="summary-row"><span>COD fee</span><strong>৳{{ order.delivery_fee }}</strong></div><p>Courier share ৳{{ order.courier_share }} · platform share ৳{{ order.delivery_platform_fee }}</p>{% endif %}
+    <h3>Seller payouts</h3>{% for settlement in order.settlements.all %}<div class="summary-row"><span>{{ settlement.seller.marketplace_profile.store_name|default:settlement.seller.username }}<small>Fee ৳{{ settlement.commission }} · {{ settlement.get_payout_status_display }}</small></span><strong>৳{{ settlement.seller_amount }}</strong></div>{% endfor %}
+    {% if order.admin_note %}<div class="admin-note"><strong>Admin update</strong><p>{{ order.admin_note }}</p></div>{% endif %}
+  </aside></div>
+</section>
+{% endblock %}

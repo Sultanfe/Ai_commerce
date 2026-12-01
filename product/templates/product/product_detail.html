@@ -1,0 +1,31 @@
+{% extends "product/base.html" %}
+{% block title %}{{ product.name }} — Forma{% endblock %}
+{% block content %}
+<section class="detail-page page-section">
+  <a class="back-link" href="{% url 'home' %}#shop">← Back to products</a>
+  <div class="product-detail">
+    <div class="detail-media">
+      {% if product.image %}<img class="detail-image" src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}<div class="product-placeholder">Forma</div>{% endif %}
+      {% if product.video %}<video class="detail-video" src="{{ product.video.url }}" controls preload="metadata">Your browser does not support product video.</video>{% endif %}
+    </div>
+    <div class="detail-copy">
+      <span class="eyebrow">{{ product.get_category_display }}</span>
+      <h1>{{ product.name }}</h1>
+      <p class="detail-price">৳{{ product.price }}</p>
+      <div class="detail-description">{{ product.description|linebreaks }}</div>
+      <div class="seller-panel"><span class="eyebrow">Sold by</span><strong>{{ product.seller.marketplace_profile.store_name|default:product.seller.username }}</strong>
+        {% if user.is_authenticated and account_role == "buyer" %}
+          <form method="post" action="{% url 'start_conversation' product.pk %}">{% csrf_token %}<button class="text-link" type="submit">Ask the seller a question <span>↗</span></button></form>
+        {% elif not user.is_authenticated %}
+          <a class="text-link" href="{% url 'register_buyer' %}">Sign up to message this seller <span>↗</span></a>
+        {% endif %}
+      </div>
+      {% if account_role == "buyer" %}
+        <form method="post" action="{% url 'cart_add' product.pk %}" class="detail-add-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'cart' %}"><button class="button button-dark" type="submit">Add to cart <span>+</span></button></form>
+      {% elif not user.is_authenticated %}
+        <a class="button button-dark" href="{% url 'register_buyer' %}">Create a buyer account <span>↗</span></a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

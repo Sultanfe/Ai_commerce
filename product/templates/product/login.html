@@ -1,0 +1,22 @@
+{% extends "product/base.html" %}
+{% block title %}Sign in — Forma{% endblock %}
+{% block content %}
+<section class="form-page">
+  <div class="form-card">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Sign in</h1>
+    <p>Use your buyer or seller account. Marketplace administrators sign in through the admin link.</p>
+    <form method="post" class="market-form">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+      <button class="button button-dark form-submit" type="submit">Sign in</button>
+    </form>
+    <p class="form-switch">New here? <a href="{% url 'register_buyer' %}">Buyer account</a> · <a href="{% url 'register_seller' %}">Seller account</a></p>
+  </div>
+</section>
+{% endblock %}

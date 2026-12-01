@@ -14,7 +14,7 @@
       {% for form in formset %}
         <article class="live-order-card">
           <div class="live-order-card-heading"><h2>{% blocktrans with number=forloop.counter %}Comment line {{ number }}{% endblocktrans %}</h2><span class="status-pill">{% trans "Code" %}: {{ form.live_code.value|default:"—" }}</span></div>
-          {% if form.live_code.value and not form.product.value %}<p class="field-error">{% trans "Unknown live code. Choose the correct product before confirming." %}</p>{% endif %}
+          {% if not form.product.value %}<p class="field-error">{% trans "Unknown live code. Choose the correct product before confirming." %}</p>{% endif %}
           <div class="live-order-fields">
             {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
             {% for field in form.visible_fields %}

@@ -10,11 +10,15 @@ Forma helps home-based sellers in Bangladesh manage product inquiries from Faceb
 - Orders are created only after seller confirmation; checkout and order creation re-check and decrement stock transactionally.
 - Generated Facebook posts and reply suggestions are drafts. No post or reply is automatically published or sent.
 
+Seller order transitions are constrained: pending → confirmed → shipped → delivered (payment must be collected first); delivered → returned restores stock once. Pending and confirmed orders may be cancelled; returned and cancelled orders are terminal. Payment may be marked collected while an order is pending, confirmed, or shipped.
+
 ## Features
 
 - Seller and buyer accounts, product listings, stock-aware cart and checkout, order tracking, and seller payouts.
+- Seller order management with filtered orders, validated status transitions, payment collection, returns, and demo-only simulated courier tracking.
 - Offline mock AI by default; optional OpenAI, Gemini, or Anthropic generation.
 - Banglish order extraction with a seller-editable review and confirmation step.
+- Deterministic live-comment parsing by seller product code, with editable review before creating each order.
 - Editable Facebook post drafts and safe reply suggestions.
 - Bengali/English language switcher and translated seller/order workflows.
 - WhatsApp webhook verification and signed text-message ingestion, seller inbox, and local simulator.
@@ -30,7 +34,9 @@ flowchart LR
     Extract --> Review[Seller reviews and edits]
     Review -->|Explicit confirmation| Orders[(Order service and database)]
     Orders --> Stock[(Authoritative stock and prices)]
-    Seller[Seller] --> Drafts[Post and reply drafts]
+    Seller[Seller] --> Live[Live comments parser]
+    Live --> Review
+    Seller --> Drafts[Post and reply drafts]
     Drafts -->|Seller edits and acts| Customer
     AI[Mock / Gemini / Anthropic] --> Extract
     AI --> Drafts
@@ -57,7 +63,7 @@ To load the demo seller and fixtures, run:
 python manage.py seed_demo
 ```
 
-The command prints the demo username and the fake development-only password `DemoOnly-Change-Me-123!`. It resets that configured demo account's password each time and refuses to run when `DEBUG=False`. Never use the fake password outside a local demo.
+The command prints the demo username and the fake demo password `DemoOnly-Change-Me-123!`. It refreshes that configured demo account's password and fixtures on each run. In development it runs with `DEBUG=True`; in production it requires the explicit `ALLOW_DEMO_SEED=True` setting. Never use the fake password for a real account.
 
 ## Environment variables
 
@@ -75,6 +81,7 @@ The command prints the demo username and the fake development-only password `Dem
 | `WHATSAPP_APP_SECRET` | Meta app secret used for webhook signature verification | Empty |
 | `WHATSAPP_SEND_ENABLED` | Outbound WhatsApp sending switch; keep disabled | `False` |
 | `DEMO_SELLER_USERNAME` | Seller account that receives verified WhatsApp messages | `demo-seller` |
+| `ALLOW_DEMO_SEED` | Explicitly allow the demo fixture command with `DEBUG=False` | `False` |
 
 ### Mock and real AI modes
 
@@ -109,6 +116,7 @@ Replies are recorded locally while `WHATSAPP_SEND_ENABLED=False`. Outbound Whats
 3. Review the customer details and products; correct any mismatches and click **Confirm and create order**.
 4. Open **Simulator** to add a fake message, or add/edit a product and generate a Facebook post draft.
 5. Switch between English and বাংলা with the POST language controls. Confirmed orders use database prices and decrement stock.
+6. For live selling, set a unique live code on each product, paste one comment per line into **Live selling hub**, review the parsed rows, and explicitly confirm.
 
 Evaluate the offline extractor against the included sample set:
 
@@ -142,12 +150,42 @@ python manage.py compilemessages -l bn
   gunicorn project.wsgi:application
   ```
 
-- Do not run `seed_demo` in production. Review Django's deployment checklist with `python manage.py check --deploy`.
+- Run `seed_demo` in production only for an explicitly enabled demo service. Review Django's deployment checklist with `python manage.py check --deploy`.
+
+### Render free-tier demo deployment
+
+The free-tier filesystem is ephemeral. This demo deployment deliberately runs migrations and refreshes the demo fixtures on each start; SQLite data and uploaded media are not durable and may be reset after a restart or redeploy. Eight small placeholder images are committed under `demo_assets/`; `seed_demo` copies them into media storage whenever they are missing.
+
+Use these Render commands:
+
+```sh
+# Build command
+python -m pip install -r requirements.txt && python manage.py collectstatic --noinput
+
+# Start command (demo deployment only)
+python manage.py migrate && python manage.py seed_demo && gunicorn project.wsgi:application --bind 0.0.0.0:$PORT
+```
+
+Set these web-service environment variables in Render:
+
+```dotenv
+SECRET_KEY=<private-random-value>
+DEBUG=False
+ALLOWED_HOSTS=<your-service>.onrender.com
+AI_PROVIDER=mock
+DEMO_SELLER_USERNAME=forma-demo
+ALLOW_DEMO_SEED=True
+WHATSAPP_SEND_ENABLED=False
+```
+
+`WHATSAPP_VERIFY_TOKEN` and `WHATSAPP_APP_SECRET` are needed only to configure a real inbound webhook; OpenAI/Gemini/Anthropic keys are optional when using mock AI. `ALLOW_DEMO_SEED=True` enables a known fake demo login and should be used only for a public demo with synthetic data. Do not enable it for a private production store. For durable commerce, use a managed database and object storage for product uploads.
 
 ## Known limitations
 
 - Live WhatsApp inbound requires Meta configuration and any applicable production approval. Facebook inbound is currently available through the simulator, not a live webhook.
 - Outbound WhatsApp sending is intentionally not implemented; replies are saved locally while sending is off.
+- Live comments, tracking IDs, and courier booking in the live hub/order page are simulated/local only; no live-stream, courier, or tracking API is connected.
 - AI output is always a draft and requires seller review. Mock behavior is for offline development, not a substitute for provider evaluation.
 - The extraction evaluation corpus is synthetic, in part Banglish, and does not represent every seller's vocabulary or regional dialect.
 - The webhook routes incoming messages to one configured seller (`DEMO_SELLER_USERNAME`); this is not a multi-tenant Meta account-routing system.
+- Render free-tier SQLite and media storage are ephemeral; the documented start command recreates demo records and placeholder image files, not persistent customer data.

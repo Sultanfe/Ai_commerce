@@ -467,7 +467,7 @@ def seller_order_action(request, order_id):
         if order.status != Order.CONFIRMED:
             error = _("Only confirmed orders can be shipped.")
         elif action == "simulate_courier":
-            order.courier_name = _("Simulated courier (demo)")
+            order.courier_name = "Simulated courier (demo)"
             order.tracking_id = f"SIM-{secrets.token_hex(4).upper()}"
             order.shipped_at = timezone.now()
             order.status = Order.SHIPPED

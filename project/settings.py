@@ -51,6 +51,7 @@ WHATSAPP_VERIFY_TOKEN = os.getenv('WHATSAPP_VERIFY_TOKEN', '')
 WHATSAPP_APP_SECRET = os.getenv('WHATSAPP_APP_SECRET', '')
 WHATSAPP_SEND_ENABLED = env_bool('WHATSAPP_SEND_ENABLED', False)
 DEMO_SELLER_USERNAME = os.getenv('DEMO_SELLER_USERNAME', 'demo-seller')
+ALLOW_DEMO_SEED = env_bool('ALLOW_DEMO_SEED', False)
 
 
 # Application definition

@@ -640,13 +640,30 @@ class MarketplaceFlowTests(TestCase):
     def test_seed_demo_is_idempotent_and_prints_fake_credentials(self):
         output = StringIO()
         call_command("seed_demo", stdout=output)
+        seller = User.objects.get(username="seed-seller")
+        restored_product = Product.objects.get(seller=seller, name="Jamdani Cotton Saree")
+        image_name = restored_product.image.name
+        restored_product.image.storage.delete(image_name)
         call_command("seed_demo", stdout=output)
 
-        seller = User.objects.get(username="seed-seller")
+        restored_product.refresh_from_db()
         self.assertTrue(seller.check_password("DemoOnly-Change-Me-123!"))
         self.assertEqual(Product.objects.filter(seller=seller).count(), 8)
         self.assertEqual(InboundMessage.objects.filter(seller=seller).count(), 6)
-        self.assertIn("development only", output.getvalue())
+        self.assertIn("synthetic demo only", output.getvalue())
+        demo_products = Product.objects.filter(seller=seller)
+        self.assertEqual(demo_products.exclude(live_code="").count(), 8)
+        self.assertTrue(all(product.image.storage.exists(product.image.name) for product in demo_products))
+        self.assertEqual(restored_product.image.name, image_name)
+
+    @override_settings(DEBUG=False, ALLOW_DEMO_SEED=True, DEMO_SELLER_USERNAME="render-demo")
+    def test_seed_demo_can_be_explicitly_enabled_in_production(self):
+        output = StringIO()
+        call_command("seed_demo", stdout=output)
+
+        seller = User.objects.get(username="render-demo")
+        self.assertEqual(Product.objects.filter(seller=seller).count(), 8)
+        self.assertIn("Username: render-demo", output.getvalue())
 
     @override_settings(DEBUG=False)
     def test_seed_demo_refuses_to_run_when_debug_is_disabled(self):
